@@ -1,32 +1,24 @@
 # Roadmap
 
-## Phase 1: Foundation
+## 1.0 (done)
 
-- [x] 1.1 App foundation, all Phase 1 modules, 70 terms
-- [ ] 1.2 Around 40 more terms: Linux basics, monitoring, cloud, hardware, Windows Server tools, server roles, ITSM roles. More phrases and quiz questions
-- [ ] 1.3 At least 150 terms in total, German and Austrian job-market vocabulary, comparison pages (AD vs Entra ID, DNS vs DHCP, backup vs snapshot and others), checked links for all entries
-- [ ] 1.4 Public deployment, feedback from the learner, corrections
+422 terms, six learning paths, practice lab with five simulations and 28 cases, job ad check, AI section, tests in three browser engines. See [CHANGELOG.md](CHANGELOG.md).
 
-## Phase 2: Enterprise IT (350 to 500 terms)
+## After 1.0
 
-- [ ] Simulated service desk with ticket queue, fields to explore, guided exercises
-- [ ] Simulated monitoring dashboard and Active Directory
-- [ ] Practical scenario library with the 14-part format
-- [ ] Linux, virtualisation, monitoring, security and enterprise tools in depth
-- [ ] Interview module: longer answers, what the interviewer looks for, common mistakes
-- [ ] Learning path "Enterprise IT support"
+Ideas, not commitments. Each one should answer: does it help with the first job in IT support?
 
-## Phase 3: Advanced learning (700 terms and more)
-
-- [ ] Job advertisement analyser (local, no AI service)
-- [ ] Command reference with simulated output
-- [ ] Technology relationship explorer
-- [ ] Cloud, containers, storage and backup, AI in IT support
-- [ ] Virtualisation, Microsoft 365, change management, Kanban and onboarding simulations
-- [ ] Learning paths for junior administration, cloud and AI
-
-## Phase 4: Continuous improvement
-
+- [ ] Corrections from real use and from a review by an experienced administrator
+- [ ] Terms that real advertisements mention and the job ad check does not know
+- [ ] Comparison pages (AD vs Entra ID, DNS vs DHCP, backup vs snapshot and others)
+- [ ] Command reference with sample output to interpret
+- [ ] Overview of how technologies are connected
+- [ ] Trainer for common ports; "problem to tool" flashcards
+- [ ] Printable study and interview sheets
+- [ ] Mentor review from an exported progress file
 - [ ] Optional sync between devices with secure sign-in
-- [ ] Printable study sheets, mentor review from an exported file
-- [ ] Regular review of links and outdated products
+
+## Every six months
+
+- [ ] `npm run links`, and open the links marked "blocked" and "silent" by hand
+- [ ] Check entries whose `statusNote` names a date, and those listed in PROJECT_STATUS

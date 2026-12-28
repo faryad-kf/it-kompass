@@ -29,10 +29,15 @@ New category: extend `CategoryId` in `types/content.ts`, add it to `categories.t
 
 ## Tone and safety
 
+- Example addresses end in `.example`. That ending is reserved and belongs to nobody.
 - Examples use fictional people, companies and data. Never use real tickets, customers or internal documents.
 - Teach the safe way: verify identity, get approval, document, escalate. Security content is defensive only.
 - Say for every command whether it changes something.
 - Sample interview answers never claim experience the learner does not have.
+
+## Practical cases, prompts, interview questions
+
+Cases follow `Scenario` in `types/content.ts`: two decisions with feedback for every option, steps with reasons, permission, escalation, work note, reply. Prompts contain placeholders in [square brackets], never sample data that looks real, and say what a person has to check. Interview answers use placeholders instead of a finished life story.
 
 ## Quiz questions
 

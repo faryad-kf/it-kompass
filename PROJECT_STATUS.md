@@ -1,39 +1,34 @@
 # Project status
 
-**Version:** 0.1.1 (increment 1.1 of Phase 1), 28 December 2026
-**Content:** 70 terms, 33 written quiz questions, 30 phrases, 3 learning paths. Details: [CONTENT_INVENTORY.md](CONTENT_INVENTORY.md)
-**Deployment:** https://faryad-kf.github.io/it-kompass/ (GitHub Pages). Every push to `main` is checked, tested and deployed automatically; a failed check stops the release.
+**Version:** 1.0.0, 28 December 2026
+**Deployment:** https://faryad-kf.github.io/it-kompass/ (GitHub Pages). Every push to `main` is checked, tested in three browser engines, deployed, and the live site is tested again. A failed check stops the release.
+**Content:** 422 terms, 161 written quiz questions, 102 phrases, 28 practical cases, 5 simulations with 38 exercises, 6 learning paths, 90 sample tickets, 16 AI prompts, 442 interview questions. Details, always generated from the content: [CONTENT_INVENTORY.md](CONTENT_INVENTORY.md)
 
 ## Completed
 
-- Dashboard with patch panel, daily session, learning paths, dictionary, entry pages
-- Flashcards (FSRS-5), quizzes, workplace German, interview questions and mock interview
+- Dashboard with patch panel, daily session with six steps, six learning paths with an explicit end and a recommended next path
+- Dictionary, flashcards (FSRS-5), quizzes, workplace German, interview trainer with mock interview
+- Practice lab: service desk, monitoring, Active Directory, virtualisation, Microsoft 365; 28 cases from the first call to the documentation
+- Job ad check with personal study collections, AI category with prompts
 - Bookmarks, notes, progress, settings, export, import, reset
-- Three language modes, two themes, keyboard control, offline mode
-- Content validator, unit tests, browser test of the production build
+- Three language modes, two themes, keyboard control, offline mode, update without loss of progress
 
-## Partially completed
+## Tests for 1.0
 
-- Phase 1 content: 70 of at least 150 terms
-- Interview module: short sample answers only
-- Flashcards: "problem to tool" cards are missing
-- Learning paths: three of the planned ones
+- Validator: 0 errors, 0 notes. 85 unit tests, among them a scripted solution for every simulation exercise that is solved by acting
+- Browser test in Chromium, Firefox and WebKit: all pages, phone, tablet and desktop, both themes (contrast), offline with the server switched off, update from an older version, data written by 0.1.1, no request to other addresses
+- 496 external links: none broken; 42 pages refuse automated visits (mainly Cloudflare, Red Hat, ServiceNow, Cisco), 3 servers did not answer the test computer. Those 45 were found through a search engine but not opened by the check
+- Contents were written from official sources and then read in full by separate reviewers, who corrected about 270 places
 
-## Not started
+## Known limitations
 
-Simulations, scenario library, command reference, job advertisement module, comparison pages, relationship explorer, AI category. See [ROADMAP.md](ROADMAP.md).
-
-## Known issues
-
-- There is no `package-lock.json` yet. Run `npm install` once with internet access and commit the file.
-- Seven entries have no external link yet; they are listed in the inventory.
-- Link check on 28 December 2026: 41 links, none broken. ServiceNow and Cloudflare refuse automatic checks (status 403).
-- Tested in Chrome only. Safari (iPhone) and Firefox are still to be checked.
+- No human IT professional has read all entries yet. Start with priority P1 and the practical cases.
+- WebKit was tested as an engine, not on a real iPhone. The built-in browser of the Claude desktop app does not allow service workers, so there is no offline mode there.
 - Reading aloud depends on the voices installed on the device.
-- Contents were written with care and key facts were checked, but no second expert has reviewed them yet.
+- Progress is stored per browser; moving to another device works through export and import.
+- First visit loads about 1 MB (compressed). Afterwards everything comes from the device.
+- Dates and product names age. To be checked first: `microsoft-copilot`, `microsoft-365-copilot`, `citrix`, `vmware-vsphere`, `otrs`, `siem` (Sentinel moves in March 2027), `digital-certificate` (new maximum lifetime in March 2027), `gdpr`, `eu-ai-act`, `wsus`.
 
 ## Next steps
 
-1. Try the public link on an iPhone and in Firefox.
-2. Increment 1.2: next 40 terms (see roadmap).
-3. Have an experienced administrator read through the P1 entries.
+See [ROADMAP.md](ROADMAP.md). Recommended first: feedback from real use, then corrections, then new content based on real job advertisements.
