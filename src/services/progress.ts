@@ -1,6 +1,6 @@
 /** Pure rules that turn stored facts into learning states and recommendations. */
-import type { Term, LearningPath, CategoryId } from '../types/content'
-import type { CardRecord, LearningState, TermRecord } from '../types/progress'
+import type { Term, LearningPath } from '../types/content'
+import type { CardRecord, Collection, LearningState, TermRecord } from '../types/progress'
 import { DAY } from './fsrs'
 import { shortForm } from './quiz'
 
@@ -59,26 +59,37 @@ export function weakTerms(recs: Iterable<TermRecord>, cards: Iterable<CardRecord
   return [...score].filter(([, s]) => s > 0.5).sort((a, b) => b[1] - a[1]).map(([id]) => id)
 }
 
-/** Next unstarted terms: first along the active path, then by priority. */
-export function nextTerms(path: LearningPath | undefined, all: readonly Term[], cards: Cards, n: number, category?: CategoryId): Term[] {
+const isStarted = (id: string, cards: Cards) => cards.has(cardId(id, 'def'))
+
+/** Next unstarted terms of a path, in its order. Nothing is added after its last term. */
+export function nextTerms(path: LearningPath, all: readonly Term[], cards: Cards, n: number): Term[] {
   const byId = new Map(all.map(t => [t.id, t]))
-  const order = [
-    ...(path?.stages.flatMap(s => s.terms) ?? []).map(id => byId.get(id)).filter((t): t is Term => !!t),
-    ...[...all].sort((a, b) => a.priority - b.priority),
-  ]
-  const out: Term[] = []
-  for (const t of order) {
-    if (out.length >= n) break
-    if (cards.has(cardId(t.id, 'def')) || out.includes(t) || (category && t.category !== category)) continue
-    out.push(t)
-  }
-  return out
+  return path.stages.flatMap(s => s.terms).map(id => byId.get(id)).filter((t): t is Term => !!t && !isStarted(t.id, cards)).slice(0, n)
 }
 
+/** Terms that belong to no started path yet, most important first. Used only when asked for. */
+export const openTerms = (all: readonly Term[], cards: Cards, n: number): Term[] =>
+  all.filter(t => !isStarted(t.id, cards)).sort((a, b) => a.priority - b.priority).slice(0, n)
+
 export function pathProgress(path: LearningPath, state: (id: string) => LearningState) {
-  const ids = path.stages.flatMap(s => s.terms)
-  return { total: ids.length, known: ids.filter(id => isKnown(state(id))).length, started: ids.filter(id => !['new', 'viewed'].includes(state(id))).length }
+  const ids = path.stages.flatMap(s => s.terms), states = ids.map(state)
+  const known = states.filter(isKnown).length, started = states.filter(s => s !== 'new' && s !== 'viewed').length
+  return { total: ids.length, known, started, /** every term is learned */ complete: ids.length > 0 && known === ids.length }
 }
+
+/** The path to suggest once all terms of the current one are started. */
+export function recommendedPath(current: LearningPath, paths: readonly LearningPath[], cards: Cards): LearningPath | undefined {
+  const open = (p: LearningPath) => p.id !== current.id && p.stages.some(s => s.terms.some(id => !isStarted(id, cards)))
+  const next = paths.find(p => p.id === current.next)
+  return next && open(next) ? next : paths.find(open)
+}
+
+/** A study collection behaves like a path with a single stage. */
+export const collectionPath = (c: Collection): LearningPath => ({
+  id: `collection:${c.id}`, title: [c.name, c.name], days: Math.max(1, Math.ceil(c.terms.length / 5)),
+  about: ['Persönliche Lernsammlung', 'Personal study collection'],
+  stages: [{ title: ['Begriffe der Sammlung', 'Terms in the collection'], goal: ['Sie verstehen die Begriffe aus dieser Sammlung.', 'You understand the terms in this collection.'], terms: c.terms }],
+})
 
 /** Stable daily choice that moves on by one each day. */
 export const ofTheDay = <T,>(list: readonly T[], now: number): T | undefined => {

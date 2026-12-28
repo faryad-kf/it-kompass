@@ -7,8 +7,12 @@ export const situations: { id: Situation; name: Bi }[] = [
   { id: 'escalation', name: ['Weiterleitung und Verzögerung', 'Forwarding and delays'] },
   { id: 'maintenance', name: ['Wartung und Ausfall ankündigen', 'Announcing maintenance and outages'] },
   { id: 'resolution', name: ['Lösung bestätigen', 'Confirming the solution'] },
+  { id: 'approval', name: ['Genehmigung und Identität', 'Approval and identity'] },
+  { id: 'explain', name: ['Technik erklären', 'Explaining technology'] },
+  { id: 'handover', name: ['Übergabe', 'Handover'] },
   { id: 'team', name: ['Im Team', 'In the team'] },
   { id: 'email', name: ['E-Mail an Kunden', 'Emails to customers'] },
+  { id: 'interview', name: ['Im Vorstellungsgespräch', 'In a job interview'] },
 ]
 
 export const phrases: Phrase[] = [

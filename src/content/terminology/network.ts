@@ -4,7 +4,7 @@ const reviewed = '2026-12-28'
 
 export const network: Term[] = [
   {
-    id: 'ip-address', name: 'IP-Adresse', nameEn: 'IP address', full: 'Internet Protocol Address', aliases: ['IP', 'IPv4', 'IPv6', 'IP Address', 'IP-Adressen'], wording: ['IP-Adresse', 'IP address'],
+    id: 'ip-address', name: 'IP-Adresse', nameEn: 'IP address', full: 'Internet Protocol Address', aliases: ['IP', 'IPv4', 'IP Address', 'IP-Adressen'], wording: ['IP-Adresse', 'IP address'],
     category: 'network', level: 'beginner', priority: 1,
     definition: ['Nummer, mit der ein Gerät in einem Netzwerk gefunden und angesprochen wird', 'Number with which a device is found and addressed in a network'],
     explanation: ['Wie eine Postanschrift sorgt sie dafür, dass Daten am richtigen Ort ankommen. IPv4 sieht so aus: 192.168.10.25. IPv6 ist länger und bietet viel mehr Adressen. Private Adressen (zum Beispiel 10.x.x.x oder 192.168.x.x) gelten nur im eigenen Netz.', 'Like a postal address it makes sure that data arrives at the right place. IPv4 looks like this: 192.168.10.25. IPv6 is longer and offers many more addresses. Private addresses (for example 10.x.x.x or 192.168.x.x) are only valid in your own network.'],

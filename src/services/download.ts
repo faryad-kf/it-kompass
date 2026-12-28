@@ -17,3 +17,8 @@ export async function saveFile(name: string, data: string, type = 'application/j
   setTimeout(() => URL.revokeObjectURL(url), 10_000)
   return true
 }
+
+/** False where the browser or a surrounding page does not allow access to the clipboard. */
+export const copyText = async (text: string): Promise<boolean> => {
+  try { await navigator.clipboard.writeText(text); return true } catch { return false }
+}

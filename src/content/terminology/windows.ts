@@ -72,7 +72,7 @@ export const windows: Term[] = [
     related: ['docking-station', 'windows-update', 'troubleshooting'], resources: [L.deviceErrors], reviewed,
   },
   {
-    id: 'windows-services', name: 'Windows-Dienste', nameEn: 'Windows services', aliases: ['Windows Services', 'Dienst', 'Dienste', 'Windows-Dienst'], wording: ['Dienste', 'Services'],
+    id: 'windows-services', name: 'Windows-Dienste', nameEn: 'Windows services', aliases: ['Windows Services', 'Windows-Dienst'], wording: ['Dienste', 'Services'],
     category: 'windows', level: 'intermediate', priority: 2, vendor: 'Microsoft',
     definition: ['Programme, die ohne Fenster im Hintergrund laufen und oft schon vor der Anmeldung starten', 'Programs that run in the background without a window and often start before sign-in'],
     explanation: ['Sie erledigen Aufgaben wie Drucken, Updates oder Virenschutz. Jeder hat einen Status (wird ausgeführt oder beendet) und einen Starttyp: Automatisch, Manuell oder Deaktiviert. Läuft einer nicht, funktioniert die zugehörige Funktion nicht.', 'They handle tasks such as printing, updates or virus protection. Each has a status (running or stopped) and a startup type: automatic, manual or disabled. If one is not running, the related function does not work.'],
@@ -138,7 +138,7 @@ export const windows: Term[] = [
     related: ['windows-services', 'troubleshooting', 'ip-address'], prerequisites: ['windows-services'], resources: [L.printer], reviewed,
   },
   {
-    id: 'mapped-drive', name: 'Netzlaufwerk', nameEn: 'Network drive', aliases: ['Network Drive', 'Mapped Drive', 'Netzlaufwerke', 'Freigabe', 'Netzwerkfreigabe', 'Network Share', 'UNC-Pfad'], wording: ['Netzlaufwerk / Freigabe', 'Mapped drive / network share'],
+    id: 'mapped-drive', name: 'Netzlaufwerk', nameEn: 'Network drive', aliases: ['Network Drive', 'Mapped Drive', 'Netzlaufwerke', 'Netzwerkfreigabe', 'Network Share', 'UNC-Pfad'], wording: ['Netzlaufwerk / Freigabe', 'Mapped drive / network share'],
     category: 'windows', level: 'beginner', priority: 1,
     definition: ['Ordner auf einem Server, der am Rechner wie ein eigenes Laufwerk mit Buchstaben erscheint', 'Folder on a server that appears on the computer like its own drive with a letter'],
     explanation: ['Der Ordner liegt auf einem Dateiserver und ist dort freigegeben. Am Rechner ist er zum Beispiel als S: sichtbar, dahinter steht der Pfad \\\\server\\freigabe. Ob jemand etwas lesen oder ändern darf, entscheiden Berechtigungen, die meist über Gruppen vergeben werden.', 'The folder is on a file server, where it is shared. On the computer it is visible as S:, for example, and behind it is the path \\\\server\\share. Whether someone may read or change something is decided by permissions, usually assigned through groups.'],

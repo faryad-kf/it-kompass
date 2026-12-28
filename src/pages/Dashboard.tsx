@@ -22,7 +22,7 @@ export default function Dashboard() {
   const ticks: [UiKey, boolean, string?][] = [
     ['stepNew', plan.steps.new.done, t('nOfM', { n: plan.steps.new.count, m: plan.steps.new.goal })],
     ['stepReview', plan.steps.review.done, plan.due.length ? t('dueCount', { n: plan.due.length }) : undefined],
-    ['stepPhrase', plan.steps.phrase.done], ['stepQuestion', plan.steps.interview.done],
+    ['stepPhrase', plan.steps.phrase.done], ['stepQuestion', plan.steps.interview.done], ['stepCase', plan.steps.practice.done],
     ['stepQuiz', plan.steps.quiz.done, t('nOfM', { n: plan.steps.quiz.count, m: plan.steps.quiz.goal })],
   ]
   return (
@@ -51,6 +51,7 @@ export default function Dashboard() {
             <p><a href={`#/lernpfade/${plan.path.id}`}><Label v={plan.path.title} /></a></p>
             <Bar value={path.known} soft={path.started - path.known} max={path.total} />
             <p className="small muted num"><T k="knownOf" v={{ n: path.known, m: path.total }} /></p>
+            {plan.nextPath && <p className="small"><T k="nextPath" />: <a href={`#/lernpfade/${plan.nextPath.id}`}><Label v={plan.nextPath.title} /></a></p>}
           </div>
         </div>
       </div>

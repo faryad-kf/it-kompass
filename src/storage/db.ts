@@ -31,8 +31,8 @@ export async function open(): Promise<ProgressData> {
       r.onerror = r.onblocked = () => fail(r.error)
     })
     db.onversionchange = () => db?.close()
-    await takeOverUnsaved()
-    return await read()
+    const data = await read()
+    return await takeOverUnsaved() ? await read() : data
   } catch (e) {
     console.warn('IT-Kompass: storage unavailable, progress is kept for this visit only.', e)
     db = null
@@ -45,7 +45,8 @@ export async function read(): Promise<ProgressData> {
   const tx = db.transaction(STORES)
   const [terms, cards, days, kv] = await Promise.all(STORES.map(s => all(tx, s)))
   const schema = kv.find(x => x.id === 'schema')?.value ?? SCHEMA
-  const data = migrate({ terms, cards, days, settings: kv.find(x => x.id === 'settings') }, schema)
+  const entry = (id: string) => kv.find(x => x.id === id)
+  const data = migrate({ terms, cards, days, settings: entry('settings'), practice: entry('practice')?.list ?? [], collections: entry('collections')?.list ?? [] }, schema)
   if (schema < SCHEMA) await replaceAll(data)
   return data
 }
@@ -95,11 +96,14 @@ if (typeof addEventListener === 'function') {
   if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') keepUnsaved() })
 }
 
-async function takeOverUnsaved() {
+/** Returns true if something was taken over. Also accepts what version 0.1.x left behind. */
+async function takeOverUnsaved(): Promise<boolean> {
   let kept: { schema: number; changes: Change[] } | null = null
   try { kept = JSON.parse(localStorage.getItem(JOURNAL) ?? 'null') } catch { /* unreadable */ }
-  if (kept?.schema === SCHEMA && Array.isArray(kept.changes)) for (const c of kept.changes) if (STORES.includes(c.store) && c.record?.id) await put(c.store, c.record)
+  const changes = kept && kept.schema <= SCHEMA && Array.isArray(kept.changes) ? kept.changes.filter(c => STORES.includes(c.store) && c.record?.id) : []
+  for (const c of changes) await put(c.store, c.record)
   try { localStorage.removeItem(JOURNAL) } catch { /* no localStorage */ }
+  return changes.length > 0
 }
 
 /** One transaction: either everything is replaced or nothing is. */
@@ -113,6 +117,8 @@ export async function replaceAll(d: ProgressData) {
   d.cards.forEach(x => tx.objectStore('cards').put(x))
   d.days.forEach(x => tx.objectStore('days').put(x))
   tx.objectStore('kv').put(d.settings)
+  tx.objectStore('kv').put({ id: 'practice', list: d.practice })
+  tx.objectStore('kv').put({ id: 'collections', list: d.collections })
   tx.objectStore('kv').put({ id: 'schema', value: SCHEMA })
   await done(tx)
 }
