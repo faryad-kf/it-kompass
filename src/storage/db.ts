@@ -31,6 +31,7 @@ export async function open(): Promise<ProgressData> {
       r.onerror = r.onblocked = () => fail(r.error)
     })
     db.onversionchange = () => db?.close()
+    await takeOverUnsaved()
     return await read()
   } catch (e) {
     console.warn('IT-Kompass: storage unavailable, progress is kept for this visit only.', e)
@@ -49,24 +50,63 @@ export async function read(): Promise<ProgressData> {
   return data
 }
 
-export async function put(store: Store, ...records: { id: string }[]) {
-  if (!db) return
-  const tx = db.transaction([store, 'kv'], 'readwrite')
-  records.forEach(r => tx.objectStore(store).put(r))
-  tx.objectStore('kv').put({ id: 'schema', value: SCHEMA })
-  await done(tx)
+/**
+ * Changes wait here until they are safely stored. They are written in bundles, so a
+ * slow device does not build up a queue. If the page is closed while something is still
+ * waiting, it goes to localStorage (which writes at once) and is taken over at the next start.
+ */
+const JOURNAL = 'it-kompass-unsaved'
+type Change = { store: Store; record: { id: string } }
+let waiting = new Map<string, Change>()
+let writing = new Map<string, Change>()
+let running: Promise<void> | null = null
+
+export function put(store: Store, ...records: { id: string }[]): Promise<void> {
+  if (!db) return Promise.resolve()
+  records.forEach(record => waiting.set(`${store}/${record.id}`, { store, record }))
+  return running ??= flush().finally(() => { running = null })
 }
 
-export async function remove(store: Store, ids: string[]) {
-  if (!db) return
-  const tx = db.transaction(store, 'readwrite')
-  ids.forEach(id => tx.objectStore(store).delete(id))
-  await done(tx)
+async function flush() {
+  await Promise.resolve() // collects everything from the same action
+  while (waiting.size && db) {
+    writing = waiting
+    waiting = new Map()
+    try {
+      const tx = db.transaction(STORES, 'readwrite')
+      writing.forEach(c => tx.objectStore(c.store).put(c.record))
+      tx.objectStore('kv').put({ id: 'schema', value: SCHEMA })
+      await done(tx)
+    } catch (e) {
+      waiting = new Map([...writing, ...waiting]) // tried again with the next change
+      throw e
+    } finally { writing = new Map() }
+  }
+  try { localStorage.removeItem(JOURNAL) } catch { /* no localStorage */ }
+}
+
+function keepUnsaved() {
+  const open = [...new Map([...writing, ...waiting]).values()]
+  if (!open.length) return
+  try { localStorage.setItem(JOURNAL, JSON.stringify({ schema: SCHEMA, changes: open })) } catch { /* no localStorage */ }
+}
+if (typeof addEventListener === 'function') {
+  addEventListener('pagehide', keepUnsaved)
+  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') keepUnsaved() })
+}
+
+async function takeOverUnsaved() {
+  let kept: { schema: number; changes: Change[] } | null = null
+  try { kept = JSON.parse(localStorage.getItem(JOURNAL) ?? 'null') } catch { /* unreadable */ }
+  if (kept?.schema === SCHEMA && Array.isArray(kept.changes)) for (const c of kept.changes) if (STORES.includes(c.store) && c.record?.id) await put(c.store, c.record)
+  try { localStorage.removeItem(JOURNAL) } catch { /* no localStorage */ }
 }
 
 /** One transaction: either everything is replaced or nothing is. */
 export async function replaceAll(d: ProgressData) {
   if (!db) return
+  waiting = new Map()
+  await running?.catch(() => {})
   const tx = db.transaction(STORES, 'readwrite')
   STORES.forEach(s => tx.objectStore(s).clear())
   d.terms.forEach(x => tx.objectStore('terms').put(x))

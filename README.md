@@ -4,6 +4,8 @@ Interaktive Lernplattform für den Einstieg in den IT-Support und die Systemadmi
 
 *An interactive learning app for starting out in IT support. German first, fully available in English.*
 
+**App:** https://faryad-kf.github.io/it-kompass/
+
 ## Funktionen
 
 - IT-Lexikon mit fehlertoleranter Suche, Filtern und verlinkten Begriffen

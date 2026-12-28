@@ -35,6 +35,8 @@ IndexedDB database `it-kompass` with the stores `terms`, `cards`, `days` and `kv
 | card | `t:<term>:<def, rev, abbr, say>` or `p:<phrase>:de` | FSRS stability, difficulty, due date, repetitions, lapses |
 | day | `YYYY-MM-DD`, local time | started terms, reviews, quiz answers |
 
+Changes are written in bundles. What is not stored yet when the page closes goes to `localStorage` (`it-kompass-unsaved`) and is taken over at the next start.
+
 To change the stored shape: raise `SCHEMA` in `storage/schema.ts` and add a step to `steps`. The same step runs for the local database and for imported files. Records whose content no longer exists are kept and ignored.
 
 A later synchronisation service can use `toData()` and `replaceProgress()` in `store.ts`; every record has an ID, and most have a timestamp to merge by.

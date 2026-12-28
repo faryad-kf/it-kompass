@@ -21,6 +21,7 @@ jobs:
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund
       - run: npm run validate
+      - run: npm run typecheck
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
@@ -41,8 +42,8 @@ jobs:
       - id: pages
         uses: actions/deploy-pages@v4
 
-  # Reported, but not blocking: see "Known issues" in PROJECT_STATUS.md
-  advisory:
+  # Reported, but not blocking: other websites must not stop a release
+  links:
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
@@ -50,6 +51,4 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund
-      - run: npm run typecheck
-        continue-on-error: true
       - run: npm run links
