@@ -64,6 +64,7 @@ jobs:
   live:
     needs: deploy
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix: { browser: [chromium, firefox, webkit] }
