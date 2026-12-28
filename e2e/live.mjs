@@ -3,11 +3,12 @@ import * as playwright from 'playwright'
 import { readFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
-const url = process.env.URL, version = JSON.parse(await readFile('package.json', 'utf8')).version
-const browser = await playwright[process.env.BROWSER ?? 'chromium'].launch()
+const engine = process.env.BROWSER ?? 'chromium', url = process.env.URL, version = JSON.parse(await readFile('package.json', 'utf8')).version
+const browser = await playwright[engine].launch()
 const ctx = await browser.newContext({ locale: 'de-DE' }), p = await ctx.newPage()
 const problems = []
-p.on('console', m => { if (['error', 'warning'].includes(m.type())) problems.push(m.text()) })
+// Firefox reports a font that was still loading when the page was left (NS_BINDING_ABORTED); nothing is missing then.
+p.on('console', m => { if (['error', 'warning'].includes(m.type()) && !m.text().includes('status=2152398850')) problems.push(m.text()) })
 p.on('pageerror', e => problems.push(e.message))
 
 // The new files can take a moment to reach every server of the host.
@@ -27,9 +28,11 @@ await p.reload(); await p.waitForFunction(() => !!navigator.serviceWorker.contro
 const files = await p.evaluate(async () => { const [k] = await caches.keys(); return [k, (await (await caches.open(k)).keys()).length] })
 assert.ok(files[0].startsWith(`it-kompass-${version}-`) && files[1] > 10, `${files}`)
 console.log(`ok      offline storage: ${files[1]} files in ${files[0]}`)
-await ctx.setOffline(true)
+// Playwright's offline switch makes WebKit fail before the service worker is asked. There the
+// offline mode is covered by e2e/run.mjs, which really takes its server away.
+if (engine !== 'webkit') await ctx.setOffline(true)
 await p.reload(); await p.goto(`${url}#/labor/monitoring`); await p.locator('.sim').waitFor()
 await p.goto(`${url}#/favoriten`); await p.getByRole('link', { name: /Active Directory/ }).first().waitFor()
-console.log('ok      works offline, progress is there')
+console.log(`ok      ${engine === 'webkit' ? 'simulation opens' : 'works offline'}, progress is there`)
 assert.deepEqual(problems, [])
 await browser.close()
