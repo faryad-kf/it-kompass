@@ -1,9 +1,9 @@
 import type { Term } from '../../types/content'
 const reviewed = '2026-12-28'
 const L = {
-  adminCenter: { label: 'Microsoft Learn: Microsoft 365 Admin Center', url: 'https://learn.microsoft.com/de-de/microsoft-365/admin/admin-overview/admin-center-overview?view=o365-worldwide', lang: 'de' } as const,
+  adminCenter: { label: 'Microsoft Learn: Microsoft 365 Admin Center', url: 'https://learn.microsoft.com/de-de/microsoft-365/admin-center/admin-center-overview?view=o365-worldwide', lang: 'de' } as const,
   adminRoles: { label: 'Microsoft Learn: Administratorrollen im Microsoft 365 Admin Center', url: 'https://learn.microsoft.com/de-de/microsoft-365/admin-center/about-admin-roles?view=o365-worldwide', lang: 'de' } as const,
-  addUsers: { label: 'Microsoft Learn: Benutzer hinzufügen und Lizenzen zuweisen', url: 'https://learn.microsoft.com/de-de/microsoft-365/admin/add-users/add-users?view=o365-worldwide', lang: 'de' } as const,
+  addUsers: { label: 'Microsoft Learn: Benutzer hinzufügen und Lizenzen zuweisen', url: 'https://learn.microsoft.com/de-de/microsoft-365/identity/add-users?view=o365-worldwide', lang: 'de' } as const,
   subscriptions: { label: 'Microsoft Learn: Abonnements und Lizenzen in Microsoft 365', url: 'https://learn.microsoft.com/de-de/microsoft-365/commerce/subscriptions-and-licenses?view=o365-worldwide', lang: 'de' } as const,
   outlookStages: { label: 'Microsoft Learn: Stages of migration to new Outlook for Windows', url: 'https://learn.microsoft.com/en-us/microsoft-365-apps/outlook/get-started/guide-product-availability', lang: 'en' } as const,
   distribution: { label: 'Microsoft Learn: Verteilergruppen in Exchange Online', url: 'https://learn.microsoft.com/de-de/exchange/recipients-in-exchange-online/manage-distribution-groups/manage-distribution-groups', lang: 'de' } as const,

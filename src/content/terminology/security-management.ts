@@ -19,7 +19,7 @@ const L = {
   encryption: { label: 'BSI: Verschlüsselung mit Software und Hardware', url: bsi + 'DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Daten-sichern-verschluesseln-und-loeschen/Datenverschluesselung/Soft-und-hardwaregestuetzte-Verschluesselung/soft-und-hardwaregestuetzte-verschluesselung.html', lang: 'de' } as const,
   hardening: { label: 'BSI: Empfehlungen zur Härtung von Windows 10 mit Bordmitteln (PDF)', url: bsi + 'SharedDocs/Downloads/DE/BSI/Cyber-Sicherheit/SiSyPHus/Workpackage11_Empfehlung_Haertung.pdf?__blob=publicationFile&v=2', lang: 'de' } as const,
   nis2Germany: { label: 'BSI: NIS-2-regulierte Unternehmen', url: bsi + 'DE/Themen/Regulierte-Wirtschaft/NIS-2-regulierte-Unternehmen/nis-2-regulierte-unternehmen_node.html', lang: 'de' } as const,
-  nis2Austria: { label: 'WKO: Überblick zu NIS-2 in Österreich', url: 'https://www.wko.at/oe/it-sicherheit/nis2-uebersicht', lang: 'de' } as const,
+  nis2Austria: { label: 'WKO: Überblick zu NIS-2 in Österreich', url: 'https://www.wko.at/it-sicherheit/nis2-uebersicht', lang: 'de' } as const,
   dataBreach: { label: 'Datenschutzbehörde (Österreich): Fragen zum Data-Breach-Verfahren', url: 'https://dsb.gv.at/faqs/data-breach-verfahren', lang: 'de' } as const,
   gdprDuties: { label: 'Datenschutzbehörde (Österreich): Pflichten als Verantwortliche', url: 'https://dsb.gv.at/rechte-pflichten/ihre-pflichten-als-verantwortlicher', lang: 'de' } as const,
   leastPrivilege: { label: 'Microsoft Learn: Least privilege with Microsoft Entra ID Governance', url: learn + 'entra/id-governance/scenarios/least-privileged', lang: 'en' } as const,

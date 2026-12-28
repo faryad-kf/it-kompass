@@ -10,7 +10,7 @@ const L = {
   recovery: { label: 'Microsoft Support: Windows recovery environment', url: 'https://support.microsoft.com/en-us/windows/experience/backup-recovery/windows-recovery-environment', lang: 'en' } as const,
   quickAssist: { label: 'Microsoft Support: PC-Probleme remote mit der Schnellhilfe lösen', url: 'https://support.microsoft.com/de-de/windows/apps/solve-pc-problems-remotely-using-quick-assist', lang: 'de' } as const,
   quickAssistAdmin: { label: 'Microsoft Learn: Verwenden der Schnellhilfe zur Unterstützung von Benutzern', url: 'https://learn.microsoft.com/de-de/windows/client-management/client-tools/quick-assist', lang: 'de' } as const,
-  credentials: { label: 'Microsoft Support: Anmeldeinformations-Manager in Windows', url: 'https://support.microsoft.com/de-de/windows/anmeldeinformations-manager-in-windows-1b5c916a-6a16-889f-8581-fc16e8165ac0', lang: 'de' } as const,
+  credentials: { label: 'Microsoft Support: Anmeldeinformations-Manager in Windows', url: 'https://support.microsoft.com/de-de/windows/security/credential-manager-in-windows', lang: 'de' } as const,
   terminal: { label: 'Microsoft Learn: An overview of Windows Terminal', url: 'https://learn.microsoft.com/en-us/windows/terminal/', lang: 'en' } as const,
   schtasks: { label: 'Microsoft Learn: schtasks commands', url: 'https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks', lang: 'en' } as const,
   localAccounts: { label: 'Microsoft Learn: Local accounts', url: 'https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/local-accounts', lang: 'en' } as const,

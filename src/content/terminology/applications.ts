@@ -17,7 +17,7 @@ const L = {
   sapErp: { label: 'SAP: What is SAP ERP?', url: 'https://www.sap.com/mena/products/erp/what-is-sap-erp.html', lang: 'en' } as const,
   sapMaintenance: { label: 'SAP Support: Maintenance for SAP S/4HANA and Business Suite 7', url: 'https://support.sap.com/en/release-upgrade-maintenance/maintenance-information/maintenance-strategy/s4hana-business-suite7.html', lang: 'en' } as const,
   bsiKis: { label: 'BSI: Handlungsempfehlungen für Krankenhausinformationssysteme (PDF)', url: 'https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/DigitaleGesellschaft/SiKIS_Handlungsempfehlungen.pdf?__blob=publicationFile&v=4', lang: 'de' } as const,
-  isik: { label: 'gematik: Interoperabilität dank ISiK', url: 'https://fachportal.gematik.de/informationen-fuer/isik', lang: 'de' } as const,
+  isik: { label: 'gematik: Interoperabilität dank ISiK', url: 'https://fachportal.gematik.de/zielgruppen/primaersystemhersteller/isik', lang: 'de' } as const,
 }
 
 export const applications: Term[] = [

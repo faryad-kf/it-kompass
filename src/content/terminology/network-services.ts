@@ -7,7 +7,7 @@ const L = {
   wlanReport: { label: 'Microsoft Support: Analyze the wireless network report', url: 'https://support.microsoft.com/en-us/windows/experience/connectivity-networking/analyze-the-wireless-network-report', lang: 'en' } as const,
   accessPoint: { label: 'Cisco: What is an access point?', url: 'https://www.cisco.com/site/us/en/learn/topics/small-business/what-is-an-access-point.html', lang: 'en' } as const,
   ipv6: { label: 'Microsoft Learn: Configure IPv6 for advanced users', url: 'https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/configure-ipv6-in-windows', lang: 'en' } as const,
-  randomMac: { label: 'Microsoft Support: How to use random hardware addresses in Windows', url: 'https://support.microsoft.com/en-au/windows/how-to-use-random-hardware-addresses-in-windows-ac58de34-35fc-31ff-c650-823fc48eb1bc', lang: 'en' } as const,
+  randomMac: { label: 'ComputerWeekly: Was ist eine MAC-Adresse?', url: 'https://www.computerweekly.com/de/definition/MAC-Adresse-Media-Access-Control-Address', lang: 'de' } as const,
   nat: { label: 'Cisco: NAT frequently asked questions', url: 'https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/26704-nat-faq-00.html', lang: 'en' } as const,
   tcpIp: { label: 'Microsoft Learn: TCP/IP addressing and subnetting', url: 'https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/tcpip-addressing-and-subnetting', lang: 'en' } as const,
   osi: { label: 'Cloudflare Learning: What is the OSI model?', url: 'https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/', lang: 'en' } as const,

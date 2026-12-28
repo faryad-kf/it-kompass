@@ -11,7 +11,7 @@ const L = {
   baChange: { label: 'Bundesagentur für Arbeit: Beruf wechseln', url: 'https://www.arbeitsagentur.de/karriere-und-weiterbildung/beruf-wechseln', lang: 'de' } as const,
   ihkFisi: { label: 'IHK Ostwestfalen: Fachinformatiker/-in Systemintegration', url: 'https://www.ihk.de/ostwestfalen/berufsbildung/ausbildung/berufe-a-z/fachinformatiker-in-systemintegration-6780282', lang: 'de' } as const,
   bicSystem: { label: 'BIC.at: Informationstechnologie, Systemtechnik (Lehrberuf)', url: 'https://bic.at/berufsinformation.php?brfid=2696&tab=3', lang: 'de' } as const,
-  tkStudent: { label: 'Techniker Krankenkasse: Wer kann Werkstudent sein?', url: 'https://www.tk.de/firmenkunden/versicherung/versicherung-faq/haeufige-fragen-zu-studenten-und-praktikanten/wer-kann-werkstudent-sein-2036666', lang: 'de' } as const,
+  tkStudent: { label: 'Techniker Krankenkasse: Wer kann Werkstudent sein?', url: 'https://www.tk.de/firmenkunden/versicherung/versicherung-richtig-einstufen/haeufige-fragen-zu-studenten-und-praktikanten/wer-kann-werkstudent-sein-2036666', lang: 'de' } as const,
   dswStudent: { label: 'Studierendenwerke: Jobben für internationale Studierende (PDF, Stand 2024)', url: 'https://www.studierendenwerke.de/fileadmin/user_upload/Jobben_internationale_Studierende_bf.pdf', lang: 'de' } as const,
   miigFaq: { label: 'Make it in Germany: Häufige Fragen', url: 'https://www.make-it-in-germany.com/de/service/faq', lang: 'de' } as const,
   miigPay: { label: 'Make it in Germany: Gehalt, Steuern und Sozialversicherung', url: 'https://www.make-it-in-germany.com/de/arbeiten-in-deutschland/jobsuche-bewerbung/arbeiten-gehalt-sozialversicherung', lang: 'de' } as const,
@@ -27,7 +27,7 @@ const L = {
   wkoKv: { label: 'WKO: Kollektivvertrag, Basisinfos und Grundlagen', url: 'https://www.wko.at/entlohnung/kollektivvertrag-info', lang: 'de' } as const,
   wkoMinPay: { label: 'WKO: Angabe des Mindestentgelts im Stelleninserat', url: 'https://www.wko.at/einstellen/angabe-mindestentgelts-stelleninserat', lang: 'de' } as const,
   wkoFixed: { label: 'WKO: Befristete Arbeitsverhältnisse', url: 'https://www.wko.at/einstellen/befristete-arbeitsverhaeltnisse', lang: 'de' } as const,
-  uspHours: { label: 'USP: Normalarbeitszeit, Gleitzeit und Schichtarbeit', url: 'https://usp.gv.at/mitarbeiter/arbeitszeit/normalarbeitszeit.html', lang: 'de' } as const,
+  uspHours: { label: 'USP: Normalarbeitszeit, Gleitzeit und Schichtarbeit', url: 'https://www.usp.gv.at/themen/mitarbeiter-und-gesundheit/urlaub-und-arbeitszeit/normalarbeitszeit.html', lang: 'de' } as const,
 }
 
 export const jobs: Term[] = [

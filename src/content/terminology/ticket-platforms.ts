@@ -3,18 +3,18 @@ const reviewed = '2026-12-28'
 const L = {
   snowRequest: { label: 'ServiceNow Community: Difference between REQ, RITM and tasks', url: 'https://www.servicenow.com/community/itom-forum/what-is-the-difference-between-req-ritm-and-tasks/m-p/2705825', lang: 'en' } as const,
   snowChange: { label: 'ServiceNow Community: Normal, standard and emergency change', url: 'https://www.servicenow.com/community/itsm-forum/what-is-the-difference-between-normal-change-and-emergency/m-p/696768', lang: 'en' } as const,
-  jiraName: { label: 'Atlassian: Welcome to the next era of Jira', url: 'https://www.atlassian.com/blog/announcements/the-next-era-of-jira', lang: 'en' } as const,
+  jiraName: { label: 'Atlassian: Welcome to the next era of Jira', url: 'https://www.atlassian.com/blog/company-news/the-next-era-of-jira', lang: 'en' } as const,
   jiraItems: { label: 'Atlassian: What are Jira work items?', url: 'https://www.atlassian.com/software/jira/guides/issues/overview', lang: 'en' } as const,
-  zendeskTickets: { label: 'Zendesk: Solving tickets', url: 'https://support.zendesk.com/hc/en-us/articles/4408882997530', lang: 'en' } as const,
+  zendeskTickets: { label: 'Zendesk: Solving tickets', url: 'https://support.zendesk.com/hc/en-us/articles/4408882997530-Lesson-3-Solving-tickets', lang: 'en' } as const,
   zendeskMacros: { label: 'Zendesk: Creating macros', url: 'https://support.zendesk.com/hc/en-us/articles/4408844187034-Creating-macros-for-repetitive-ticket-responses-and-actions', lang: 'en' } as const,
   fresh: { label: 'Freshworks: Freshdesk vs. Freshservice', url: 'https://www.freshworks.com/products/freshdesk-vs-freshservice/', lang: 'en' } as const,
-  znuny: { label: 'Znuny: Roadmap and supported versions', url: 'https://znuny.org/roadmap', lang: 'en' } as const,
+  znuny: { label: 'Znuny: Roadmap and supported versions', url: 'https://www.znuny.org/de/roadmap', lang: 'en' } as const,
   otrs: { label: 'OTRS: Community Edition vs. forks vs. OTRS', url: 'https://otrs.com/blog/otrs-community-edition/difference-between-forks-and-otrs/', lang: 'en' } as const,
   helixNames: { label: 'BMC Helix documentation: Service names', url: 'https://docs.helixops.ai/bin/Helix-Common-Services/Other/BMC-Helix-Subscriber-Information/helixsubscriber/Operations/BMC-Helix-Service-Names', lang: 'en' } as const,
   helixSplit: { label: 'BMC: Creation of two independent companies', url: 'https://www.helixops.ai/newsroom/releases/bmc-announces-the-creation-of-two-independent-companies.html', lang: 'en' } as const,
   topdeskFaq: { label: 'TOPdesk: Häufige Fragen', url: 'https://www.topdesk.com/de/faq/', lang: 'de' } as const,
   topdeskCalls: { label: 'TOPdesk documentation: Setting up Call Management', url: 'https://docs.topdesk.com/en/setting-up-call-management.html', lang: 'en' } as const,
-  adoCompare: { label: 'Microsoft Learn: Compare Azure DevOps Services and Server', url: 'https://learn.microsoft.com/en-us/azure/devops/user-guide/about-azure-devops-services-tfs?view=azure-devops&viewFallbackFrom=azure-devops/', lang: 'en' } as const,
+  adoCompare: { label: 'Microsoft Learn: Compare Azure DevOps Services and Server', url: 'https://learn.microsoft.com/en-us/azure/devops/user-guide/what-is-azure-devops?view=azure-devops', lang: 'en' } as const,
   adoRename: { label: 'Microsoft Learn: TFS is now Azure DevOps Server', url: 'https://learn.microsoft.com/en-us/azure/devops/server/tfs-is-now-azure-devops-server?view=azure-devops', lang: 'en' } as const,
 }
 

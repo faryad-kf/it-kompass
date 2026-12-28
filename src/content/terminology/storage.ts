@@ -1,7 +1,7 @@
 import type { Term } from '../../types/content'
 const reviewed = '2026-12-28'
 const L = {
-  cisa: { label: 'CISA: Back up business data', url: 'https://www.cisa.gov/back-business-data', lang: 'en' } as const,
+  cisa: { label: 'CISA: Back up business data', url: 'https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data', lang: 'en' } as const,
   bsiBackup: { label: 'BSI: Umsetzungshinweise zum Datensicherungskonzept (CON.3)', url: 'https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/Umsetzungshinweise/Umsetzungshinweise_2022/Umsetzungshinweis_zum_Baustein_CON_3_Datensicherungskonzept.pdf?__blob=publicationFile&v=2', lang: 'de' } as const,
   backupTypes: { label: 'Microsoft Learn: Azure Backup architecture and backup types', url: 'https://learn.microsoft.com/en-us/azure/backup/backup-architecture', lang: 'en' } as const,
   sqlBackup: { label: 'Microsoft Learn: Back up and restore of SQL Server databases', url: 'https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/back-up-and-restore-of-sql-server-databases?view=sql-server-ver17', lang: 'en' } as const,

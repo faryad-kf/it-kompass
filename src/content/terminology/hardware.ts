@@ -2,7 +2,7 @@ import type { Term } from '../../types/content'
 const reviewed = '2026-12-28'
 const L = {
   cpuList: { label: 'Microsoft Learn: Windows 11 supported Intel processors', url: 'https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-supported-intel-processors', lang: 'en' } as const,
-  ssdOptimise: { label: 'Microsoft Support: Datenlaufwerke defragmentieren und optimieren', url: 'https://support.microsoft.com/de-de/windows/defragmentieren-optimieren-ihrer-datenlaufwerke-in-windows-54d4fed1-c96e-46db-b843-8c6b34bd27a4', lang: 'de' } as const,
+  ssdOptimise: { label: 'Microsoft Support: Datenlaufwerke defragmentieren und optimieren', url: 'https://support.microsoft.com/de-de/windows/experience/storage-filemanagement/defragment-optimize-your-data-drives-in-windows', lang: 'de' } as const,
   ssdFaq: { label: 'Kingston: FAQs for SATA and M.2 SSDs', url: 'https://www.kingston.com/en/ssd/ssd-faq', lang: 'en' } as const,
   tpmEnable: { label: 'Microsoft Support: Enable TPM 2.0 on your PC', url: 'https://support.microsoft.com/en-us/windows/security/devicesecurity/enable-tpm-2-0-on-your-pc', lang: 'en' } as const,
   tpmOverview: { label: 'Microsoft Learn: Trusted Platform Module overview', url: 'https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/trusted-platform-module-overview', lang: 'en' } as const,

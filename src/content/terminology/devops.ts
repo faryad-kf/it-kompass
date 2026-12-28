@@ -2,10 +2,10 @@ import type { Term } from '../../types/content'
 const reviewed = '2026-12-28'
 const L = {
   container: { label: 'Docker Docs: What is a container?', url: 'https://docs.docker.com/learn/content/what-is-a-container/', lang: 'en' } as const,
-  image: { label: 'Docker Docs: What is an image?', url: 'https://docs.docker.com/guides/docker-concepts/the-basics/what-is-an-image', lang: 'en' } as const,
+  image: { label: 'Docker Docs: Containers, images and registries', url: 'https://docs.docker.com/learn/content/what-is-a-container/', lang: 'en' } as const,
   desktop: { label: 'Docker Docs: Install Docker Desktop on Windows', url: 'https://docs.docker.com/desktop/setup/install/windows-install/', lang: 'en' } as const,
   compose: { label: 'Docker Docs: Docker Compose', url: 'https://docs.docker.com/compose/', lang: 'en' } as const,
-  push: { label: 'Docker Docs: Build and push your first image', url: 'https://docs.docker.com/get-started/introduction/build-and-push-first-image/', lang: 'en' } as const,
+  push: { label: 'Docker Docs: Containers, images and registries', url: 'https://docs.docker.com/learn/content/what-is-a-container/', lang: 'en' } as const,
   k8s: { label: 'Kubernetes: Was ist Kubernetes?', url: 'https://kubernetes.io/de/docs/concepts/overview/what-is-kubernetes/', lang: 'de' } as const,
   openshift: { label: 'Red Hat: OpenShift vs. Kubernetes', url: 'https://www.redhat.com/en/technologies/cloud-computing/openshift/red-hat-openshift-kubernetes', lang: 'en' } as const,
   devops: { label: 'Microsoft Learn: What is DevOps?', url: 'https://learn.microsoft.com/en-us/devops/what-is-devops', lang: 'en' } as const,

@@ -11,7 +11,7 @@ const L = {
   vsphereHa: { label: 'Broadcom TechDocs: vSphere HA Provides Rapid Recovery from Outages', url: 'https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-0/vsphere-availability/business-continuity-and-minimizing-downtime/vmware-ha-provides-rapid-recovery-from-outages.html', lang: 'en' } as const,
   vmTools: { label: 'Broadcom TechDocs: VMware Tools 13.1.0 (PDF)', url: 'https://techdocs.broadcom.com/content/dam/broadcom/techdocs/us/en/pdf/vmware/vsphere/vmware-tools/vmware-tools-13-1-0.pdf', lang: 'en' } as const,
   vmfs: { label: 'Broadcom TechDocs: vSphere VMFS Datastore Concepts', url: 'https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-storage/working-with-datastores-in-vsphere-storage-environment/vsphere-vmfs-datastore-concepts-and-operations.html', lang: 'en' } as const,
-  template: { label: 'Broadcom TechDocs: Deploy a VM from a VM Template in a Content Library', url: 'https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/deploy-a-virtual-machine-from-a-vm-template-in-a-content-library.html', lang: 'en' } as const,
+  template: { label: 'Broadcom: Creating a new VM from a template', url: 'https://knowledge.broadcom.com/external/article/412699/when-creating-a-new-vm-from-a-template-t.html', lang: 'en' } as const,
   hyperv: { label: 'Microsoft Learn: Hyper-V virtualization in Windows Server and Windows', url: 'https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/overview', lang: 'en' } as const,
   hypervTerms: { label: 'Microsoft Learn: Hyper-V features and terminology', url: 'https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/features-terminology', lang: 'en' } as const,
   hypervMemory: { label: 'Microsoft Learn: Dynamic Memory for Hyper-V virtual machines', url: 'https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/dynamic-memory', lang: 'en' } as const,
@@ -24,12 +24,11 @@ const L = {
   pveGuide: { label: 'Proxmox: Proxmox VE Administration Guide', url: 'https://pve.proxmox.com/pve-docs/pve-admin-guide.html', lang: 'en' } as const,
   pveHa: { label: 'Proxmox: High Availability', url: 'https://pve.proxmox.com/wiki/High_Availability', lang: 'en' } as const,
   pveNetwork: { label: 'Proxmox: Network Configuration', url: 'https://pve.proxmox.com/wiki/Network_Configuration', lang: 'en' } as const,
-  kvm: { label: 'KVM: Project website', url: 'https://linux-kvm.org/page/Main_Page', lang: 'en' } as const,
   kvmRedHat: { label: 'Red Hat: What is KVM?', url: 'https://www.redhat.com/en/topics/virtualization/what-is-KVM', lang: 'en' } as const,
   virtualbox: { label: 'VirtualBox: Downloads', url: 'https://www.virtualbox.org/wiki/Downloads', lang: 'en' } as const,
   virtualboxGuide: { label: 'Oracle: VirtualBox User Guide 7.2 (PDF)', url: 'https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/EN-VBOX-7-2-USER.pdf', lang: 'en' } as const,
   citrixNames: { label: 'Citrix: Licensing models and product names', url: 'https://www.citrix.com/buy/licensing/product', lang: 'en' } as const,
-  citrixDocs: { label: 'Citrix: What’s new in Citrix Virtual Apps and Desktops', url: 'https://docs.citrix.com/en-us/citrix-virtual-apps-desktops/whats-new.html', lang: 'en' } as const,
+  citrixDocs: { label: 'Citrix: What’s new in Citrix Virtual Apps and Desktops', url: 'https://docs.citrix.com/us/en/citrix-virtual-apps-desktops/current-release/whats-new-node/whats-new.html', lang: 'en' } as const,
   thinClient: { label: 'HP: What is a thin client?', url: 'https://www.hp.com/us-en/tech-takes/business/glossary/thin-clients.html', lang: 'en' } as const,
 }
 
@@ -218,7 +217,7 @@ export const virtualisation: Term[] = [
     interview: { question: ['Was ist KVM, und wo begegnet man ihm?', 'What is KVM, and where do you come across it?'], answer: ['KVM ist die Virtualisierung, die im Linux-Kernel eingebaut ist. Ein Linux-Server kann damit virtuelle Maschinen ausführen. Man trifft es zum Beispiel in Proxmox VE. Direkt verwaltet habe ich es noch nicht, das Prinzip kenne ich aber.', 'KVM is the virtualisation built into the Linux kernel. It lets a Linux server run virtual machines. You find it in Proxmox VE, for example. I have not managed it directly yet, but I know the principle.'] },
     commands: [{ code: 'lsmod | grep kvm', note: ['Zeigt, ob die Kernelmodule geladen sind. Ändert nichts.', 'Shows whether the kernel modules are loaded. Changes nothing.'] }, { code: 'virsh list --all', note: ['Listet alle VMs auf, auch ausgeschaltete. Ändert nichts. Benötigt libvirt.', 'Lists all VMs, including those switched off. Changes nothing. Requires libvirt.'] }],
     misconception: ['Ein „KVM-Switch“ hat damit nichts zu tun. So heißt ein Gerät, das Tastatur, Bildschirm und Maus (Keyboard, Video, Mouse) an mehrere Rechner anschließt.', 'A "KVM switch" has nothing to do with this. It is a device that connects one keyboard, video display and mouse to several computers.'],
-    related: ['proxmox-ve', 'linux-kernel', 'hypervisor', 'linux', 'virtual-machine'], prerequisites: ['hypervisor'], resources: [L.kvm, L.kvmRedHat], reviewed,
+    related: ['proxmox-ve', 'linux-kernel', 'hypervisor', 'linux', 'virtual-machine'], prerequisites: ['hypervisor'], resources: [L.kvmRedHat], reviewed,
   },
   {
     id: 'virtualbox', name: 'VirtualBox', aliases: ['Oracle VirtualBox', 'Oracle VM VirtualBox', 'Virtual Box'], wording: ['Virtualisierung für den eigenen PC', 'Virtualisation for your own PC'],
