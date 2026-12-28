@@ -19,7 +19,7 @@ export const security: Term[] = [
     related: ['authorisation', 'mfa', 'sso', 'active-directory'], resources: [L.identity], reviewed,
   },
   {
-    id: 'authorisation', name: 'Autorisierung', nameEn: 'Authorisation', aliases: ['Authorisation', 'Authorization', 'Berechtigung', 'Berechtigungen', 'Least Privilege'], wording: ['Autorisierung / Berechtigung', 'Authorisation / permission'],
+    id: 'authorisation', name: 'Autorisierung', nameEn: 'Authorisation', aliases: ['Authorisation', 'Authorization', 'Berechtigung', 'Berechtigungen'], wording: ['Autorisierung / Berechtigung', 'Authorisation / permission'],
     category: 'security', level: 'beginner', priority: 1,
     definition: ['Festlegung, was eine bereits angemeldete Person tun oder sehen darf', 'Decision about what a person who is already signed in may do or see'],
     explanation: ['Sie beantwortet die Frage „Was darfst du?“. Gute Praxis ist das Prinzip der geringsten Rechte (Least Privilege): Jede Person bekommt nur die Rechte, die sie für ihre Arbeit braucht. Rechte werden genehmigt, über Gruppen vergeben und regelmäßig überprüft.', 'It answers the question "What are you allowed to do?". Good practice is the principle of least privilege: each person gets only the rights needed for their work. Rights are approved, assigned through groups and reviewed regularly.'],
@@ -81,7 +81,7 @@ export const security: Term[] = [
     related: ['microsoft-entra-id', 'mfa', 'microsoft-intune'], prerequisites: ['microsoft-entra-id', 'mfa'], resources: [L.condAccess], reviewed,
   },
   {
-    id: 'phishing', name: 'Phishing', aliases: ['Phishing-Mail', 'Phishing-E-Mail', 'Social Engineering'], wording: ['Betrug mit gefälschten Nachrichten', 'Fraud with fake messages'],
+    id: 'phishing', name: 'Phishing', aliases: ['Phishing-Mail', 'Phishing-E-Mail'], wording: ['Betrug mit gefälschten Nachrichten', 'Fraud with fake messages'],
     category: 'security', level: 'beginner', priority: 1,
     definition: ['Betrugsversuch mit gefälschten Nachrichten, um Zugangsdaten oder Geld zu bekommen', 'Attempted fraud with fake messages to obtain credentials or money'],
     explanation: ['Die Nachricht sieht aus, als käme sie von der Bank, vom Chef oder von der eigenen IT. Sie erzeugt Druck („Ihr Konto wird heute gesperrt“) und führt auf eine nachgemachte Anmeldeseite. Fehlerhafte Sprache ist kein sicheres Zeichen mehr, viele Texte sind heute fehlerfrei. Phishing gibt es auch per SMS, Telefon und QR-Code.', 'The message looks as if it came from the bank, the boss or your own IT department. It creates pressure ("Your account will be blocked today") and leads to an imitation sign-in page. Bad language is no longer a reliable sign; many texts are now free of mistakes. Phishing also comes by text message, phone and QR code.'],

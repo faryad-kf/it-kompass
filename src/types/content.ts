@@ -3,7 +3,9 @@ export type Bi = readonly [de: string, en: string]
 
 export type CategoryId =
   | 'support' | 'itsm' | 'platforms' | 'windows' | 'directory'
-  | 'm365' | 'network' | 'security' | 'infrastructure'
+  | 'm365' | 'cloud' | 'network' | 'security' | 'infrastructure'
+  | 'linux' | 'virtualisation' | 'monitoring' | 'storage'
+  | 'tools' | 'devops' | 'applications' | 'ai' | 'jobs'
 
 export interface Category {
   id: CategoryId
@@ -96,7 +98,7 @@ export type AuthoredQuestion = ChoiceQuestion | TrueFalseQuestion | FillQuestion
 
 export type Situation =
   | 'phone' | 'diagnosis' | 'ticket' | 'escalation' | 'maintenance'
-  | 'resolution' | 'team' | 'email'
+  | 'resolution' | 'team' | 'email' | 'approval' | 'explain' | 'handover' | 'interview'
 
 export interface Phrase {
   id: string
@@ -113,5 +115,65 @@ export interface LearningPath {
   title: Bi
   about: Bi
   days: number
+  /** Path recommended after this one */
+  next?: string
   stages: { title: Bi; goal: Bi; terms: string[] }[]
+}
+
+/** A complete support case, worked through step by step. */
+export interface Scenario {
+  id: string
+  title: Bi
+  area: CategoryId
+  level: Level
+  /** What the user or the system reports */
+  problem: Bi
+  /** What the technician can already see */
+  known: Bi[]
+  ask: Bi[]
+  tools: Bi[]
+  causes: Bi[]
+  /** Two decisions. The first option is the best one; every option gets feedback. */
+  decisions: { question: Bi; options: { text: Bi; feedback: Bi }[] }[]
+  steps: { action: Bi; why: Bi }[]
+  /** Another acceptable way */
+  alternative?: Bi
+  permissions: Bi
+  escalate: Bi[]
+  workNote: Bi
+  reply: Bi
+  verify: Bi
+  terms: string[]
+}
+
+export interface PromptExample {
+  id: string
+  title: Bi
+  /** When this prompt helps */
+  use: Bi
+  /** Placeholders stand in [square brackets] */
+  prompt: Bi
+  /** What a person has to check in the answer */
+  check: Bi
+  terms: string[]
+}
+
+export type InterviewGroup = 'motivation' | 'customer' | 'behaviour' | 'troubleshooting'
+/** Interview question that does not belong to a single term */
+export interface InterviewQuestion {
+  id: string
+  group: InterviewGroup
+  question: Bi
+  short: Bi
+  detailed: Bi
+  /** What the interviewer wants to find out */
+  evaluates: Bi
+  mistake: Bi
+  terms: string[]
+}
+
+export interface SampleAd {
+  id: string
+  title: Bi
+  text: Bi
 }

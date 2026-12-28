@@ -56,7 +56,7 @@ export const windows: Term[] = [
     related: ['troubleshooting', 'root-cause', 'windows-services', 'powershell'], prerequisites: ['troubleshooting'], reviewed,
   },
   {
-    id: 'device-manager', name: 'Geräte-Manager', nameEn: 'Device Manager', aliases: ['Device Manager', 'Gerätemanager', 'Treiber'], wording: ['Geräte-Manager', 'Device Manager'],
+    id: 'device-manager', name: 'Geräte-Manager', nameEn: 'Device Manager', aliases: ['Device Manager', 'Gerätemanager'], wording: ['Geräte-Manager', 'Device Manager'],
     category: 'windows', level: 'beginner', priority: 1, vendor: 'Microsoft',
     definition: ['Windows-Werkzeug, das die eingebaute und angeschlossene Hardware samt Treibern anzeigt', 'Windows tool that shows built-in and connected hardware together with its drivers'],
     explanation: ['Ein Treiber ist die Software, über die Windows mit einem Gerät spricht. Fehlt er oder ist er fehlerhaft, erscheint ein gelbes Warnsymbol. Von hier aus kann man Treiber aktualisieren, zurücksetzen oder ein Gerät deaktivieren.', 'A driver is the software through which Windows talks to a device. If it is missing or faulty, a yellow warning symbol appears. From here you can update drivers, roll them back or disable a device.'],

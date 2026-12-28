@@ -4,7 +4,7 @@ const reviewed = '2026-12-28'
 
 export const m365: Term[] = [
   {
-    id: 'microsoft-365', name: 'Microsoft 365', aliases: ['Office 365', 'M365', 'O365', 'Microsoft 365 Admin Center'], wording: ['Cloud-Arbeitsplatz von Microsoft', 'Microsoft cloud workplace'],
+    id: 'microsoft-365', name: 'Microsoft 365', aliases: ['Office 365', 'M365', 'O365'], wording: ['Cloud-Arbeitsplatz von Microsoft', 'Microsoft cloud workplace'],
     category: 'm365', level: 'beginner', priority: 1, vendor: 'Microsoft', status: 'renamed',
     statusNote: ['Viele Tarife hießen früher „Office 365“. In Gesprächen und Anzeigen hört man beide Namen.', 'Many plans used to be called "Office 365". You will hear both names in conversations and advertisements.'],
     definition: ['Abonnement von Microsoft mit Office-Programmen, E-Mail, Cloud-Speicher, Teams und Verwaltung', 'Microsoft subscription with Office apps, email, cloud storage, Teams and administration'],
@@ -119,7 +119,7 @@ export const m365: Term[] = [
     related: ['onedrive', 'microsoft-teams', 'mapped-drive', 'confluence'], prerequisites: ['microsoft-365'], resources: [L.m365, L.teams], reviewed,
   },
   {
-    id: 'microsoft-intune', name: 'Microsoft Intune', aliases: ['Intune', 'MDM', 'Mobile Device Management', 'Endpoint Manager', 'Geräteverwaltung'], wording: ['Geräteverwaltung aus der Cloud', 'Cloud device management'],
+    id: 'microsoft-intune', name: 'Microsoft Intune', aliases: ['Intune', 'Endpoint Manager'], wording: ['Geräteverwaltung aus der Cloud', 'Cloud device management'],
     category: 'm365', level: 'intermediate', priority: 2, vendor: 'Microsoft', status: 'current',
     statusNote: ['Zeitweise trat der Dienst unter dem Dachnamen „Microsoft Endpoint Manager“ auf. Heute heißt die Produktfamilie wieder Intune.', 'For a time the service appeared under the umbrella name "Microsoft Endpoint Manager". Today the product family is called Intune again.'],
     definition: ['Cloud-Dienst, mit dem Firmen Laptops, Smartphones und Apps zentral verwalten und absichern', 'Cloud service with which companies centrally manage and secure laptops, smartphones and apps'],

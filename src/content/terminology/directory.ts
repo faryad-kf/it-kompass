@@ -71,7 +71,7 @@ export const directory: Term[] = [
     related: ['active-directory', 'group-policy', 'security-group'], prerequisites: ['active-directory'], resources: [L.ouDesign, L.adModel], reviewed,
   },
   {
-    id: 'security-group', name: 'Sicherheitsgruppe', nameEn: 'Security group', aliases: ['Security Group', 'AD-Gruppe', 'Sicherheitsgruppen', 'Gruppenmitgliedschaft', 'Group Membership', 'Verteilergruppe'], wording: ['Sicherheitsgruppe / Gruppenmitgliedschaft', 'Security group / group membership'],
+    id: 'security-group', name: 'Sicherheitsgruppe', nameEn: 'Security group', aliases: ['Security Group', 'AD-Gruppe', 'Sicherheitsgruppen', 'Gruppenmitgliedschaft', 'Group Membership'], wording: ['Sicherheitsgruppe / Gruppenmitgliedschaft', 'Security group / group membership'],
     category: 'directory', level: 'beginner', priority: 1, vendor: 'Microsoft',
     definition: ['Zusammenfassung von Konten, der man Zugriffsrechte gemeinsam zuweist', 'Collection of accounts to which access rights are assigned together'],
     explanation: ['Statt jeder Person einzeln Rechte zu geben, bekommt die Gruppe das Recht und die Person wird Mitglied. Beim Abteilungswechsel ändert man nur die Mitgliedschaft. Daneben gibt es Verteilergruppen, die nur für E-Mail-Verteiler gedacht sind und keine Rechte vergeben.', 'Instead of giving rights to each person individually, the group gets the right and the person becomes a member. When someone changes department, only the membership is changed. There are also distribution groups, which are only for email lists and do not grant rights.'],

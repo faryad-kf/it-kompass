@@ -102,7 +102,7 @@ export const network: Term[] = [
     related: ['firewall', 'mfa', 'mapped-drive', 'remote-desktop'], resources: [L.networking], reviewed,
   },
   {
-    id: 'vlan', name: 'VLAN', full: 'Virtual Local Area Network', aliases: ['VLANs', 'LAN'], wording: ['Virtuelles lokales Netzwerk', 'Virtual local area network'],
+    id: 'vlan', name: 'VLAN', full: 'Virtual Local Area Network', aliases: ['VLANs'], wording: ['Virtuelles lokales Netzwerk', 'Virtual local area network'],
     category: 'network', level: 'intermediate', priority: 3,
     definition: ['Getrenntes logisches Netz auf denselben Switches und Kabeln', 'Separate logical network on the same switches and cables'],
     explanation: ['Mit VLANs trennt man zum Beispiel Büro-PCs, Telefone, Drucker und Gäste, obwohl alle an denselben Geräten hängen. Jedes hat eine Nummer. Der Verkehr zwischen ihnen läuft über Router oder Firewall und lässt sich dort kontrollieren.', 'VLANs separate, for example, office PCs, phones, printers and guests, although all are connected to the same equipment. Each has a number. Traffic between them runs through a router or firewall and can be controlled there.'],

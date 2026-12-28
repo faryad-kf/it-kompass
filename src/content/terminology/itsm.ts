@@ -38,7 +38,7 @@ export const itsm: Term[] = [
     related: ['service-desk', 'incident', 'service-request', 'ticket-priority', 'servicenow'], resources: [L.incident], reviewed,
   },
   {
-    id: 'incident', name: 'Incident', aliases: ['Incidents', 'Störung', 'Störungen', 'Störungsmeldung', 'Major Incident'], wording: ['Störung', 'Incident'],
+    id: 'incident', name: 'Incident', aliases: ['Incidents', 'Störung', 'Störungen', 'Störungsmeldung'], wording: ['Störung', 'Incident'],
     category: 'itsm', level: 'beginner', priority: 1,
     definition: ['Ungeplante Unterbrechung eines IT-Services oder eine Verschlechterung seiner Qualität', 'Unplanned interruption of an IT service or a reduction in its quality'],
     explanation: ['Etwas, das normalerweise funktioniert, geht nicht mehr oder nur eingeschränkt. Ziel ist, den Service möglichst schnell wiederherzustellen; die genaue Ursache darf später geklärt werden. Sind sehr viele Benutzer oder wichtige Systeme betroffen, spricht man von einem Major Incident mit eigenem Ablauf.', 'Something that normally works has stopped working or works only partly. The aim is to restore the service as quickly as possible; the exact cause can be clarified later. If very many users or important systems are affected, it is called a major incident with its own procedure.'],
@@ -101,7 +101,7 @@ export const itsm: Term[] = [
     related: ['problem', 'troubleshooting', 'event-viewer'], prerequisites: ['incident'], resources: [L.problem], reviewed,
   },
   {
-    id: 'change-request', name: 'Change Request', aliases: ['Change', 'Changes', 'Änderungsanforderung', 'RFC', 'Change Management'], wording: ['Änderungsanforderung', 'Change request'],
+    id: 'change-request', name: 'Change Request', aliases: ['Change', 'Changes', 'Änderungsanforderung', 'RFC'], wording: ['Änderungsanforderung', 'Change request'],
     category: 'itsm', level: 'intermediate', priority: 2,
     definition: ['Formeller Antrag für eine geplante Änderung an einem IT-System', 'Formal application for a planned modification of an IT system'],
     explanation: ['Änderungen sind eine häufige Ursache für Störungen. Deshalb wird vorher beschrieben: Was wird geändert, wann, mit welchem Risiko, und wie kommt man zurück, falls etwas schiefgeht (Rollback)? Man unterscheidet Standard Changes (vorab genehmigt), Normal Changes (einzeln geprüft) und Emergency Changes (dringend, verkürzter Ablauf).', 'Modifications are a common cause of incidents. That is why it is described beforehand: what will be modified, when, with what risk, and how to go back if something goes wrong (rollback)? There are standard changes (pre-approved), normal changes (assessed individually) and emergency changes (urgent, shortened procedure).'],

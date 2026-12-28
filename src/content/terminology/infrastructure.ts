@@ -35,7 +35,7 @@ export const infrastructure: Term[] = [
     related: ['device-manager', 'microsoft-teams', 'troubleshooting'], resources: [L.deviceErrors], reviewed,
   },
   {
-    id: 'uefi', name: 'UEFI', full: 'Unified Extensible Firmware Interface', aliases: ['BIOS', 'Secure Boot', 'TPM', 'Trusted Platform Module'], wording: ['Startsoftware des Rechners', 'Startup firmware of the computer'],
+    id: 'uefi', name: 'UEFI', full: 'Unified Extensible Firmware Interface', aliases: ['BIOS', 'Secure Boot'], wording: ['Startsoftware des Rechners', 'Startup firmware of the computer'],
     category: 'infrastructure', level: 'intermediate', priority: 2,
     definition: ['Fest eingebaute Startsoftware, die Hardware prüft und das Betriebssystem lädt', 'Built-in startup software that checks the hardware and loads the operating system'],
     explanation: ['Beim Einschalten läuft sie als Erstes. Sie ist der Nachfolger des BIOS, viele sagen aber weiterhin „BIOS“. Hier stellt man Startreihenfolge und Sicherheitsfunktionen ein: Secure Boot lässt nur vertrauenswürdige Startsoftware zu, der TPM-Chip bewahrt Schlüssel sicher auf, zum Beispiel für BitLocker.', 'It runs first when the computer is switched on. It is the successor to the BIOS, but many people still say "BIOS". Startup order and security functions are set here: Secure Boot allows only trusted startup software, the TPM chip keeps keys safe, for example for BitLocker.'],
@@ -51,8 +51,8 @@ export const infrastructure: Term[] = [
     related: ['bitlocker', 'windows-11'], resources: [L.bitlocker], reviewed,
   },
   {
-    id: 'virtual-machine', name: 'Virtuelle Maschine', nameEn: 'Virtual machine', abbr: 'VM', full: 'Virtual Machine', aliases: ['VM', 'VMs', 'Virtual Machine', 'virtuellen Maschine', 'Virtuelle Maschinen', 'Hypervisor', 'Hyper-V', 'VMware'], wording: ['Virtuelle Maschine', 'Virtual machine'],
-    category: 'infrastructure', level: 'intermediate', priority: 2,
+    id: 'virtual-machine', name: 'Virtuelle Maschine', nameEn: 'Virtual machine', abbr: 'VM', full: 'Virtual Machine', aliases: ['VM', 'VMs', 'Virtual Machine', 'virtuellen Maschine', 'Virtuelle Maschinen'], wording: ['Virtuelle Maschine', 'Virtual machine'],
+    category: 'virtualisation', level: 'intermediate', priority: 2,
     definition: ['Computer aus Software, der sich einen echten Server mit anderen teilt', 'Computer made of software that shares a real server with others'],
     explanation: ['Eine Software namens Hypervisor (zum Beispiel VMware ESXi, Hyper-V oder Proxmox) teilt Prozessor, Arbeitsspeicher und Datenträger eines Servers auf. Jede VM hat ihr eigenes Betriebssystem und verhält sich wie ein eigener Rechner. Die meisten Server in Firmen sind heute virtuell.', 'Software called a hypervisor (for example VMware ESXi, Hyper-V or Proxmox) divides up a server’s processor, memory and disks. Each VM has its own operating system and behaves like a separate computer. Most company servers today are virtual.'],
     uses: [['Viele Server auf wenig Hardware betreiben', 'Running many servers on little hardware'], ['Neue Testsysteme schnell bereitstellen', 'Providing new test systems quickly'], ['Systeme auf andere Hardware verschieben', 'Moving systems to other hardware']],
@@ -66,8 +66,8 @@ export const infrastructure: Term[] = [
     related: ['ram', 'snapshot', 'backup', 'remote-desktop'], resources: [L.hypervRdp], reviewed,
   },
   {
-    id: 'backup', name: 'Backup', aliases: ['Backups', 'Datensicherung', 'Restore', 'Wiederherstellung', '3-2-1-Regel'], wording: ['Datensicherung', 'Backup'],
-    category: 'infrastructure', level: 'beginner', priority: 1,
+    id: 'backup', name: 'Backup', aliases: ['Backups', 'Datensicherung', 'Datensicherungen'], wording: ['Datensicherung', 'Backup'],
+    category: 'storage', level: 'beginner', priority: 1,
     definition: ['Getrennt aufbewahrte Kopie von Daten, mit der man sie nach einem Verlust wiederherstellt', 'Separately stored copy of data used to restore it after a loss'],
     explanation: ['Daten können durch Defekte, Fehler oder Angriffe verloren gehen. Bekannt ist die 3-2-1-Regel: drei Kopien, zwei verschiedene Medien, eine Kopie an einem anderen Ort. Das Zurückholen heißt Restore. Erst ein getesteter Restore beweist, dass die Sicherung wirklich funktioniert.', 'Data can be lost through defects, mistakes or attacks. The 3-2-1 rule is well known: three copies, two different media, one copy in another place. Getting data back is called a restore. Only a tested restore proves that it really works.'],
     uses: [['Gelöschte Dateien zurückholen', 'Getting deleted files back'], ['Nach Ransomware wieder arbeitsfähig werden', 'Becoming operational again after ransomware'], ['Ganze Server wiederherstellen', 'Restoring entire servers']],
@@ -84,7 +84,7 @@ export const infrastructure: Term[] = [
   },
   {
     id: 'snapshot', name: 'Snapshot', aliases: ['Snapshots', 'Momentaufnahme', 'Prüfpunkt', 'Checkpoint'], wording: ['Momentaufnahme / Prüfpunkt', 'Snapshot / checkpoint'],
-    category: 'infrastructure', level: 'intermediate', priority: 3,
+    category: 'virtualisation', level: 'intermediate', priority: 3,
     definition: ['Festgehaltener Zustand einer virtuellen Maschine, zu dem man kurzfristig zurückkehren kann', 'Recorded state of a virtual machine to which you can return in the short term'],
     explanation: ['Vor einer riskanten Änderung hält man den aktuellen Stand fest. Geht etwas schief, springt man in Minuten zurück. Danach sollte man ihn bald löschen, weil er mit der Zeit viel Speicher belegt und das System bremsen kann. In Hyper-V heißt die Funktion „Prüfpunkt“.', 'Before a risky modification you record the current state. If something goes wrong, you jump back within minutes. It should then be deleted soon, because over time it uses a lot of storage and can slow the system down. In Hyper-V the function is called "checkpoint".'],
     uses: [['Updates auf Servern absichern', 'Safeguarding updates on servers'], ['In Testumgebungen schnell zurücksetzen', 'Resetting test environments quickly']],

@@ -20,7 +20,7 @@ export const platforms: Term[] = [
     related: ['jira-service-management', 'incident', 'service-request', 'change-request', 'ticket'], prerequisites: ['ticket'], resources: [L.servicenow], reviewed,
   },
   {
-    id: 'jira-service-management', name: 'Jira Service Management', full: 'Jira Service Management', aliases: ['JSM', 'Jira Service Desk', 'Jira'], wording: ['Ticketsystem von Atlassian', 'Ticketing system by Atlassian'],
+    id: 'jira-service-management', name: 'Jira Service Management', full: 'Jira Service Management', aliases: ['JSM', 'Jira Service Desk'], wording: ['Ticketsystem von Atlassian', 'Ticketing system by Atlassian'],
     category: 'platforms', level: 'beginner', priority: 2, vendor: 'Atlassian', status: 'renamed',
     statusNote: ['Früher „Jira Service Desk“. In älteren Anleitungen steht noch der alte Name.', 'Formerly "Jira Service Desk". Older instructions still use the old name.'],
     definition: ['Ticketsystem von Atlassian für Support- und Service-Teams mit Portal, Warteschlangen und Zeitvorgaben', 'Ticketing system by Atlassian for support and service teams with portal, queues and time targets'],
