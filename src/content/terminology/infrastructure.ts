@@ -16,7 +16,7 @@ export const infrastructure: Term[] = [
     spoken: ['Der Rechner hat nur 8 GB RAM, das reicht für die Anwendung nicht.', 'The computer only has 8 GB of RAM; that is not enough for the application.'],
     jobAd: ['Austausch und Aufrüstung von Hardwarekomponenten.', 'Replacing and upgrading hardware components.'],
     interview: { question: ['Was ist der Unterschied zwischen Arbeitsspeicher und Festplattenspeicher?', 'What is the difference between memory and disk storage?'], answer: ['Der Arbeitsspeicher ist schnell, aber flüchtig: Er hält nur, was gerade gebraucht wird. SSD oder Festplatte speichern dauerhaft, sind aber langsamer. „Speicher voll“ kann beides meinen, deshalb frage ich immer nach der genauen Meldung.', 'Memory is fast but volatile: it only holds what is needed at the moment. An SSD or hard disk stores permanently but is slower. "Memory full" can mean either, so I always ask for the exact message.'] },
-    related: ['task-manager', 'virtual-machine'], reviewed,
+    related: ['task-manager', 'virtual-machine'], resources: [{ label: 'Intel: What is computer and laptop RAM?', url: 'https://www.intel.com/content/www/us/en/tech-tips-and-tricks/computer-ram.html', lang: 'en' }], reviewed,
   },
   {
     id: 'docking-station', name: 'Dockingstation', nameEn: 'Docking station', aliases: ['Docking Station', 'Dock', 'USB-C-Dock'], wording: ['Dockingstation', 'Docking station'],

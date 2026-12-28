@@ -48,6 +48,6 @@ export const platforms: Term[] = [
     spoken: ['Die Anleitung steht in Confluence, ist aber von 2023. Kannst du sie aktualisieren?', 'The instructions are in Confluence but date from 2023. Can you update them?'],
     jobAd: ['Erstellung und Pflege technischer Dokumentation in Confluence.', 'Creating and maintaining technical documentation in Confluence.'],
     interview: { question: ['Was ist der Unterschied zwischen Jira und Confluence?', 'What is the difference between Jira and Confluence?'], answer: ['In Jira werden Aufgaben und Tickets verwaltet, in Confluence wird Wissen dokumentiert. Ein Ticket hat einen Status und wird abgeschlossen, eine Confluence-Seite bleibt bestehen und wird aktualisiert.', 'Jira manages tasks and tickets, Confluence documents knowledge. A ticket has a status and is closed, a Confluence page remains and is updated.'] },
-    related: ['knowledge-base', 'jira-service-management', 'sharepoint-online'], reviewed,
+    related: ['knowledge-base', 'jira-service-management', 'sharepoint-online'], resources: [{ label: 'Atlassian Support: What is Confluence Cloud?', url: 'https://support.atlassian.com/confluence-cloud/docs/what-is-confluence-cloud/', lang: 'en' }], reviewed,
   },
 ]

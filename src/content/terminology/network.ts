@@ -66,7 +66,7 @@ export const network: Term[] = [
     jobAd: ['Kenntnisse der gängigen Netzwerkdienste wie DNS und DHCP.', 'Knowledge of common network services such as DNS and DHCP.'],
     interview: { question: ['Was ist der Unterschied zwischen DNS und DHCP?', 'What is the difference between DNS and DHCP?'], answer: ['DNS übersetzt Namen in IP-Adressen. DHCP verteilt IP-Adressen automatisch an Geräte. Ein Gerät bekommt also zuerst per DHCP seine Adresse und nutzt danach DNS, um Server über Namen zu finden.', 'DNS translates names into IP addresses. DHCP automatically assigns IP addresses to devices. So a device first gets its address by DHCP and then uses DNS to find servers by name.'] },
     commands: [{ code: 'nslookup intranet.firma.at', note: ['Fragt den DNS-Server nach einem Namen. Ändert nichts.', 'Asks the DNS server for a name. Changes nothing.'] }, { code: 'ipconfig /flushdns', note: ['Leert den lokalen DNS-Cache. Ungefährlich, die Einträge werden neu abgefragt.', 'Clears the local DNS cache. Harmless; the entries are queried again.'] }],
-    related: ['dhcp', 'ip-address', 'domain-controller', 'exchange-online'], prerequisites: ['ip-address'], reviewed,
+    related: ['dhcp', 'ip-address', 'domain-controller', 'exchange-online'], prerequisites: ['ip-address'], resources: [{ label: 'Cloudflare Learning: What is DNS?', url: 'https://www.cloudflare.com/learning/dns/what-is-dns/', lang: 'en' }], reviewed,
   },
   {
     id: 'dhcp', name: 'DHCP', full: 'Dynamic Host Configuration Protocol', aliases: ['DHCP-Server', 'DHCP-Lease', 'Lease'], wording: ['Automatische Adressvergabe', 'Automatic address assignment'],
@@ -177,6 +177,6 @@ export const network: Term[] = [
     interview: { question: ['Welche Netzwerkports kennen Sie?', 'Which network ports do you know?'], answer: ['443 für HTTPS, 80 für HTTP, 53 für DNS, 22 für SSH und 3389 für Remotedesktop. Mit Test-NetConnection kann ich unter Windows prüfen, ob ein Port auf einem Server antwortet.', '443 for HTTPS, 80 for HTTP, 53 for DNS, 22 for SSH and 3389 for Remote Desktop. With Test-NetConnection I can check in Windows whether a port on a server responds.'] },
     commands: [{ code: 'netstat -an', note: ['Listet offene Verbindungen und Ports am eigenen Rechner auf. Ändert nichts.', 'Lists open connections and ports on your own computer. Changes nothing.'] }],
     misconception: ['„Port“ kann auch den Anschluss an einem Switch meinen. Aus dem Zusammenhang wird klar, was gemeint ist.', '"Port" can also mean the physical connector on a switch. The context makes clear which is meant.'],
-    related: ['firewall', 'ip-address', 'remote-desktop'], prerequisites: ['ip-address'], reviewed,
+    related: ['firewall', 'ip-address', 'remote-desktop'], prerequisites: ['ip-address'], resources: [{ label: 'Cloudflare Learning: What is a computer port?', url: 'https://www.cloudflare.com/learning/network-layer/what-is-a-computer-port/', lang: 'en' }], reviewed,
   },
 ]
