@@ -24,7 +24,7 @@
 ## Known limitations
 
 - No human IT professional has read all entries yet. Start with priority P1 and the practical cases.
-- WebKit was tested as an engine, not on a real iPhone. The built-in browser of the Claude desktop app does not allow service workers, so there is no offline mode there.
+- WebKit was tested as an engine, not on a real iPhone. If the page is reloaded in the first instant of the very first visit, WebKit can delay the offline mode until the browser is restarted; the app itself works meanwhile. The built-in browser of the Claude desktop app does not allow service workers, so there is no offline mode there.
 - Reading aloud depends on the voices installed on the device.
 - The job ad check recognises usual wordings by rules. It leaves unclear sentences without a label, and an unusual wording can still be misread.
 - Progress is stored per browser; moving to another device works through export and import.

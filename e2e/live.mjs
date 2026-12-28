@@ -19,25 +19,14 @@ for (let i = 0; ; i++) {
   await p.waitForTimeout(15_000)
 }
 console.log(`ok      version ${version} is online`)
+// First let the visit finish. WebKit can get stuck when a page is reloaded in the instant in which the
+// offline storage is being installed; it recovers when the browser is started again.
+const ready = await p.evaluate(() => Promise.race([navigator.serviceWorker.ready.then(() => true), new Promise(ok => setTimeout(ok, 60_000, false))]))
+assert.ok(ready, 'offline storage is not ready after a plain visit')
 await p.goto(`${url}#/lexikon/active-directory`); await p.reload()
 await p.getByRole('heading', { level: 1, name: 'Active Directory' }).waitFor()
 await p.getByRole('button', { name: 'Merken' }).click()
 console.log('ok      direct link and reload')
-// WebKit on the test computer sometimes never finishes the first installation. A visitor would simply come
-// back later, so the check opens the page again and says what it found.
-for (let i = 1; ; i++) {
-  const state = await p.evaluate(() => Promise.race([
-    navigator.serviceWorker.ready.then(() => 'ready'),
-    new Promise(ok => setTimeout(async () => {
-      const r = await navigator.serviceWorker.getRegistration(), n = []
-      for (const k of await caches.keys()) n.push(`${k}: ${(await (await caches.open(k)).keys()).length} files`)
-      ok(`registered ${!!r}, installing ${r?.installing?.state}, waiting ${r?.waiting?.state}, active ${r?.active?.state}, ${n.join(', ') || 'no cache'}`)
-    }, 30_000))]))
-  if (state === 'ready') break
-  console.log(`note    offline storage not ready at visit ${i}: ${state}`)
-  assert.ok(i < 5, 'offline storage is never ready')
-  await p.goto('about:blank'); await p.goto(`${url}#/lexikon/active-directory`)
-}
 await p.reload(); await p.waitForFunction(() => !!navigator.serviceWorker.controller)
 const files = await p.evaluate(async () => { const [k] = await caches.keys(); return [k, (await (await caches.open(k)).keys()).length] })
 assert.ok(files[0].startsWith(`it-kompass-${version}-`) && files[1] > 10, `${files}`)
