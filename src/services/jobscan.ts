@@ -24,7 +24,7 @@ const EXTRA: Record<string, string[]> = {
   'ticket': ['Ticketsystem', 'Ticketsysteme', 'Ticketing', 'Ticketsystemen', 'ticketing system', 'Anfragen im Ticketsystem'], 'incident': ['Störungen', 'Störung', 'Störungsbehebung'], 'service-request': ['Service Requests', 'Serviceanfragen'],
   'troubleshooting': ['Fehleranalyse', 'Fehlersuche', 'Fehlerbehebung', 'Störungsanalyse', 'Problemlösung'], 'service-desk': ['Helpdesk', 'Help Desk', 'IT-Helpdesk', 'Servicedesk'],
   'network-printer': ['Drucker', 'Druckern', 'printers', 'printer'], 'tcp-ip': ['Netzwerkkenntnisse', 'Netzwerktechnik', 'Netzwerken', 'Netzwerke', 'networking'], 'virtual-machine': ['Virtualisierung', 'virtualisation', 'virtualization', 'virtuelle Umgebung', 'virtuellen Umgebung', 'virtuelle Maschinen'],
-  'mobile-device-management': ['MDM', 'Gerätemanagement', 'device management'], 'device-provisioning': ['Onboarding', 'Rollout', 'Hardware-Rollout', 'Staging'], 'change-request': ['Changes', 'Change Requests'],
+  'monitoring': ['Überwachung', 'Systemüberwachung'], 'mobile-device-management': ['MDM', 'Gerätemanagement', 'device management'], 'device-provisioning': ['Onboarding', 'Rollout', 'Hardware-Rollout', 'Staging'], 'change-request': ['Changes', 'Change Requests'],
   'proxmox-ve': ['Proxmox'], 'vmware-vsphere': ['vSphere'], 'vmware-vcenter': ['vCenter'], 'vmware-esxi': ['ESXi', 'ESX'], 'gdpr': ['Datenschutz', 'data protection'], 'information-security': ['IT-Sicherheit', 'IT security', 'Informationssicherheit'],
   'skill-levels': ['Grundkenntnisse', 'Grundkenntnissen', 'Gute Kenntnisse', 'Gute PC-Kenntnisse', 'Fundierte Kenntnisse', 'Sehr gute Kenntnisse', 'Sehr gute Deutschkenntnisse', 'Gute Deutschkenntnisse', 'Verhandlungssichere Deutschkenntnisse', 'Deutsch verhandlungssicher', 'basic knowledge', 'good knowledge', 'solid knowledge', 'very good knowledge'],
   'must-have-requirements': ['von Vorteil', 'wünschenswert', 'idealerweise', 'zwingend erforderlich', 'zwingend', 'Voraussetzung', 'desirable', 'ideally', 'an advantage', 'nice to have', 'ein Plus', 'a plus', 'kein Muss'],
@@ -89,7 +89,8 @@ export function buildScanner(terms: readonly Term[]) {
     }
     const hits = new Map<string, Hit>()
     for (const k of kept) {
-      const optional = spans.find(s => k.at >= s.from && k.at <= s.to)?.optional ?? false
+      // "von Vorteil" itself and contract terms are not requirements
+      const optional = byId.get(k.id)!.category !== 'jobs' && (spans.find(s => k.at >= s.from && k.at <= s.to)?.optional ?? false)
       const h = hits.get(k.id)
       if (h) { h.count++; h.optional &&= optional } else hits.set(k.id, { term: byId.get(k.id)!, count: 1, optional })
     }

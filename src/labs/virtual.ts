@@ -51,8 +51,8 @@ export const power = (id: string, how: 'on' | 'shutdown' | 'off') => (s: VirtSta
     : set(s, id, { on: false }, ok(`${id} wurde vom Betriebssystem sauber heruntergefahren.`, `${id} was shut down cleanly by the operating system.`))
   return { ...set(s, id, { on: false }, stop(`${id} wurde hart ausgeschaltet, wie durch Ziehen des Netzsteckers.`, `${id} was powered off hard, as if the plug had been pulled.`)), tried: `off:${id}${s.tried === `shutdown:${id}` ? ':after' : ''}` }
 }
-export const takeSnapshot = (id: string) => (s: VirtState): VirtState => set(s, id, v => ({ snaps: [...v.snaps, { id: `new${v.snaps.length}`, name: ['vor Update', 'before update'], days: 0, size: 1 }] }), ok('Momentaufnahme erstellt.', 'Snapshot created.'))
-export const deleteSnapshot = (id: string, snap: string) => (s: VirtState): VirtState => set(s, id, v => ({ snaps: v.snaps.filter(x => x.id !== snap) }), ok('Momentaufnahme gelöscht. Der aktuelle Stand der VM bleibt erhalten, der Speicherplatz wird frei.', 'Snapshot deleted. The current state of the VM is kept, and the space is released.'))
+export const takeSnapshot = (id: string) => (s: VirtState): VirtState => set(s, id, v => ({ snaps: [...v.snaps, { id: `new${v.snaps.length}`, name: ['vor Update', 'before update'], days: 0, size: 1 }] }), ok('Snapshot erstellt.', 'Snapshot created.'))
+export const deleteSnapshot = (id: string, snap: string) => (s: VirtState): VirtState => set(s, id, v => ({ snaps: v.snaps.filter(x => x.id !== snap) }), ok('Snapshot gelöscht. Der aktuelle Stand der VM bleibt erhalten, der Speicherplatz wird frei.', 'Snapshot deleted. The current state of the VM is kept, and the space is released.'))
 export const revert = (id: string, snap: string) => (s: VirtState): VirtState => {
   const x = vm(s, id).snaps.find(y => y.id === snap)!
   return { ...set(s, id, { updated: false }, stop(`${id} wurde auf den Stand von vor ${x.days} Tagen zurückgesetzt. Alles danach ist verloren.`, `${id} was reverted to the state of ${x.days} days ago. Everything after that is lost.`)), tried: `revert:${id}` }
@@ -81,11 +81,11 @@ export const exercises: Exercise<VirtState>[] = [
     hint: ['Kleine VMs helfen kaum. Vergleichen Sie, wie viel Arbeitsspeicher jede zugewiesen hat.', 'Small VMs hardly help. Compare how much memory each one has been allocated.'],
     done: s => load(s) < 80 && s.vms.filter(v => v.id !== 'TEST01').every(v => v.on),
     mistake: s => s.vms.some(v => v.id !== 'TEST01' && !v.on) ? ['Damit fällt ein Dienst für alle Benutzer aus. Zum Verschieben muss die VM nicht ausgeschaltet werden.', 'This takes a service down for all users. The VM does not have to be switched off to be moved.'] : load(s) < 92 && load(s) >= 80 ? ['Richtige Richtung, aber die VM war zu klein. HOST-A liegt noch über 80 %.', 'Right direction, but the VM was too small. HOST-A is still above 80%.'] : undefined,
-    success: ['Die Benutzer merken davon nichts. In größeren Umgebungen verteilt das System die VMs automatisch, bei VMware heißt das DRS.', 'Users notice nothing. In larger environments the system distributes the VMs automatically; at VMware this is called DRS.'] },
+    success: ['Die Benutzer merken davon nichts. In größeren Umgebungen verteilt das System die VMs automatisch, bei VMware heißt das DRS.', 'Users notice nothing. In larger environments the system distributes the VMs automatically; in VMware this is called DRS.'] },
   { id: 'snapshot', title: ['Vor dem Update absichern', 'Safety before an update'], terms: ['snapshot', 'servicenow-chg', 'rollback-plan'],
     prepare: s => ({ ...s, selected: 'WEB01', tried: undefined, vms: change(s.vms, 'WEB01', { snaps: [], updated: false, on: true }) }),
     task: ['WEB01 bekommt im Wartungsfenster ein Update (CHG0050051, genehmigt). Führen Sie es so durch, dass Sie bei einem Fehler sofort zurückkönnen.', 'WEB01 receives an update in the maintenance window (CHG0050051, approved). Carry it out so that you can go back immediately if something goes wrong.'],
-    hint: ['Erstellen Sie zuerst eine Momentaufnahme, dann installieren Sie das Update.', 'Create a snapshot first, then install the update.'],
+    hint: ['Erstellen Sie zuerst einen Snapshot, dann installieren Sie das Update.', 'Create a snapshot first, then install the update.'],
     done: s => !!vm(s, 'WEB01').updated && vm(s, 'WEB01').snaps.length > 0 && s.tried !== 'update:WEB01',
     mistake: s => s.tried === 'update:WEB01' ? ['Diesmal ging es gut. Hätte das Update den Webserver beschädigt, gäbe es keinen schnellen Weg zurück. Starten Sie die Aufgabe neu und sichern Sie zuerst den Stand.', 'It went well this time. If the update had damaged the web server, there would be no quick way back. Start the exercise again and save the state first.'] : undefined,
     success: ['Funktioniert alles, löschen Sie den Snapshot nach ein bis drei Tagen. Notieren Sie das am besten gleich als Aufgabe im Change.', 'If everything works, delete the snapshot after one to three days. It is best to note this as a task in the change right away.'] },
@@ -113,12 +113,12 @@ export const exercises: Exercise<VirtState>[] = [
     ],
     success: ['Diese Frage kommt auch in Vorstellungsgesprächen vor. Merksatz: Der Snapshot hilft beim Update, das Backup hilft beim Ausfall.', 'This question also comes up in interviews. Remember: the snapshot helps with an update, the backup helps with a failure.'] },
   { id: 'words', title: ['Drei Produkte, dieselbe Idee', 'Three products, the same idea'], terms: ['vmware-vcenter', 'hyper-v', 'proxmox-ve'],
-    task: ['Schalten Sie oben zwischen den Produkten um und beobachten Sie die Bezeichnungen. In einer Anzeige steht: „Sie kennen Hyper-V.“ Wie heißt dort der Snapshot?', 'Switch between the products at the top and watch the names. An advertisement says: "You know Hyper-V." What is a snapshot called there?'],
+    task: ['Schalten Sie oben zwischen den Produkten um und beobachten Sie die Bezeichnungen. In einer Stellenanzeige steht: „Sie kennen Hyper-V.“ Wie heißt dort der Snapshot?', 'Switch between the products at the top and watch the names. A job ad says: "You know Hyper-V." What is a snapshot called there?'],
     hint: ['Wählen Sie oben Hyper-V und öffnen Sie eine VM.', 'Choose Hyper-V at the top and open a VM.'],
     options: [
       { text: ['Prüfpunkt (Checkpoint)', 'Checkpoint'], feedback: ['Richtig. Wer die Idee verstanden hat, findet sich in jedem der drei Produkte schnell zurecht.', 'Correct. Anyone who has understood the idea will soon find their way around all three products.'] },
       { text: ['Datastore', 'Datastore'], feedback: ['So nennt VMware den Speicherort für die Dateien der VMs.', 'That is VMware’s name for the place where the VMs’ files are stored.'] },
-      { text: ['vMotion', 'vMotion'], feedback: ['Das ist bei VMware das Verschieben einer laufenden VM auf einen anderen Host.', 'At VMware that is moving a running VM to another host.'] },
+      { text: ['vMotion', 'vMotion'], feedback: ['Das ist bei VMware das Verschieben einer laufenden VM auf einen anderen Host.', 'In VMware that means moving a running VM to another host.'] },
       { text: ['Node', 'Node'], feedback: ['So heißt bei Proxmox ein einzelner Host im Verbund.', 'That is what Proxmox calls a single host in the cluster.'] },
     ],
     success: ['Im Gespräch dürfen Sie das genau so sagen: „Mit Hyper-V habe ich noch nicht gearbeitet, das Prinzip kenne ich aus einer Übungsumgebung.“', 'In an interview you can say exactly that: "I have not worked with Hyper-V yet, but I know the principle from a practice environment."'] },

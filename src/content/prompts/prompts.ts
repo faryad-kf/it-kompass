@@ -27,7 +27,7 @@ export const prompts: PromptExample[] = [
   {
     id: 'prompt-narrow-down-fault',
     title: ['Störung eingrenzen, Fragen zuerst', 'Narrowing down a fault, questions first'],
-    use: ['Wenn Sie noch zu wenig wissen und nicht sofort eine fertige Lösung raten lassen wollen.', 'When you do not know enough yet and do not want the AI to guess a finished solution straight away.'],
+    use: ['Wenn Sie noch zu wenig wissen und die KI nicht vorschnell eine Lösung raten soll.', 'When you do not know enough yet and do not want the AI to guess a finished solution straight away.'],
     prompt: [
       'Du bist ein erfahrener Kollege im IT-Support. Ich beschreibe dir eine Störung. Nenne noch keine Lösung. Stelle mir zuerst höchstens fünf Fragen, eine nach der anderen, und warte jeweils auf meine Antwort. Danach nennst du die drei wahrscheinlichsten Ursachen, die einfachste Prüfung zuerst. Schlage nichts vor, was Daten löscht oder Schutzfunktionen ausschaltet.\nStörung: [z. B. Das Netzlaufwerk fehlt seit heute Morgen]\nUmgebung: [z. B. Windows 11, Firmennotebook, Homeoffice mit VPN]',
       'You are an experienced colleague in IT support. I will describe a fault to you. Do not give a solution yet. First ask me no more than five questions, one at a time, and wait for my answer each time. Then name the three most likely causes, starting with the easiest check. Do not suggest anything that deletes data or switches off protection.\nFault: [e.g. the network drive has been missing since this morning]\nEnvironment: [e.g. Windows 11, company laptop, home office with VPN]',
@@ -52,14 +52,14 @@ export const prompts: PromptExample[] = [
     use: ['Wenn der Inhalt klar ist, Sie aber beim deutschen Ton sicher sein möchten.', 'When the content is clear but you want to be sure of the German tone.'],
     prompt: [
       'Schreibe eine kurze E-Mail auf Deutsch an [Anrede und Platzhalter, z. B. Frau Name]. Per Sie, freundlich und sachlich, Sprachniveau B2, höchstens 90 Wörter. Keine Fachbegriffe ohne Erklärung und keine Versprechen, die nicht in meinen Stichpunkten stehen.\nInhalt:\n- Anliegen: [z. B. Drucker im 2. Stock druckte nicht]\n- Ursache: [z. B. Netzwerkkabel nach Umzug nicht angeschlossen]\n- Stand: [z. B. behoben, Testseite gedruckt]\n- Bitte: [z. B. kurz bestätigen, dass alles funktioniert]\nSchließe mit [Grußformel und Teamname].',
-      'Write a short email in German to [form of address and placeholder, e.g. Frau Name]. Use the formal Sie, friendly and factual, language level B2, no more than 90 words. No technical terms without explanation and no promises that are not in my bullet points.\nContent:\n- Request: [e.g. printer on the 2nd floor did not print]\n- Cause: [e.g. network cable not connected after an office move]\n- Status: [e.g. fixed, test page printed]\n- Request to the user: [e.g. briefly confirm that everything works]\nEnd with [closing and team name].',
+      'Write a short email in German to [form of address and placeholder, e.g. Frau Name]. Use the formal Sie, friendly and factual, language level B2, no more than 90 words. No technical terms without explanation and no promises that are not in my bullet points.\nContent:\n- Issue: [e.g. printer on the 2nd floor did not print]\n- Cause: [e.g. network cable not connected after an office move]\n- Status: [e.g. fixed, test page printed]\n- Request to the user: [e.g. briefly confirm that everything works]\nEnd with [closing and team name].',
     ],
     check: ['Stimmen Anrede, Name und Sachverhalt? Lesen Sie den Text einmal laut: Klingt er nach Ihnen, und steht nichts Internes darin?', 'Are the form of address, name and facts correct? Read the text aloud once: does it sound like you, and does it contain nothing internal?'],
     terms: ['prompt', 'service-desk', 'output-verification', 'network-printer'],
   },
   {
     id: 'prompt-delay-message',
-    title: ['Verzögerung mitteilen', 'Informing about a delay'],
+    title: ['Verzögerung mitteilen', 'Communicating a delay'],
     use: ['Wenn die Lösung länger dauert als zugesagt und der Benutzer wartet.', 'When a solution takes longer than promised and the user is waiting.'],
     prompt: [
       'Formuliere eine kurze Nachricht auf Deutsch, per Sie, höchstens 80 Wörter. Der Benutzer wartet auf [z. B. ein Ersatznotebook], zugesagt war [Termin]. Der Grund für die Verzögerung ist [z. B. eine verspätete Lieferung]. Der neue Termin ist [Datum oder „noch offen, nächste Information am …“]. Bis dahin hilft [Übergangslösung, z. B. ein Leihgerät]. Entschuldige dich einmal, ohne zu übertreiben. Gib niemandem die Schuld. Nenne keinen Termin, den ich nicht angegeben habe.',
@@ -71,7 +71,7 @@ export const prompts: PromptExample[] = [
   {
     id: 'prompt-outage-notice',
     title: ['Störungsmeldung an alle Benutzer', 'Outage notice to all users'],
-    use: ['Wenn viele betroffen sind und schnell eine klare Information hinaus muss.', 'When many people are affected and clear information has to go out quickly.'],
+    use: ['Wenn viele betroffen sind und schnell eine klare Information nötig ist.', 'When many people are affected and clear information has to go out quickly.'],
     prompt: [
       'Schreibe eine Störungsmeldung für das Intranet auf Deutsch, per Sie, höchstens 90 Wörter, mit einer Betreffzeile. Reihenfolge: Was funktioniert nicht? Wer ist betroffen? Seit wann? Was können Benutzer jetzt tun? Wann folgt die nächste Information?\nAngaben: Dienst [z. B. VPN], betroffen [z. B. alle im Homeoffice], Beginn [Uhrzeit], Übergangslösung [z. B. Webmail nutzen], nächste Information [Uhrzeit].\nNenne keine Ursache, solange sie nicht bestätigt ist, und keine Servernamen oder technischen Details.',
       'Write an outage notice for the intranet in German, using the formal Sie, no more than 90 words, with a subject line. Order: What is not working? Who is affected? Since when? What can users do now? When will the next update follow?\nDetails: service [e.g. VPN], affected [e.g. everyone working from home], start [time], workaround [e.g. use webmail], next update [time].\nDo not state a cause until it is confirmed, and no server names or technical details.',
@@ -150,7 +150,7 @@ export const prompts: PromptExample[] = [
     title: ['Checkliste für einen Laptop-Tausch', 'Checklist for a laptop replacement'],
     use: ['Wenn Sie ein Gerät tauschen und keinen Schritt vergessen möchten.', 'When you replace a device and do not want to forget a step.'],
     prompt: [
-      'Erstelle eine Checkliste zum Abhaken für den Austausch eines Firmenlaptops. Umgebung: [z. B. Windows 11, Microsoft 365, Verwaltung mit Intune]. Gliedere in: Vor dem Termin, Beim Termin mit dem Benutzer, Nach der Übergabe. Höchstens sieben Punkte pro Teil. Denke an Datensicherung, Anmeldung und MFA, Drucker, Spezialsoftware, Docking Station, Inventar und das sichere Löschen des Altgeräts. Markiere Schritte, für die ich eine Genehmigung brauche. Besonderheiten bei uns: [z. B. Zeiterfassungsprogramm, Etikett mit Inventarnummer].',
+      'Erstelle eine Checkliste zum Abhaken für den Austausch eines Firmenlaptops. Umgebung: [z. B. Windows 11, Microsoft 365, Verwaltung mit Intune]. Gliedere in: Vor dem Termin, Beim Termin mit dem Benutzer, Nach der Übergabe. Höchstens sieben Punkte pro Teil. Denke an Datensicherung, Anmeldung und MFA, Drucker, Spezialsoftware, Dockingstation, Inventar und das sichere Löschen des Altgeräts. Markiere Schritte, für die ich eine Genehmigung brauche. Besonderheiten bei uns: [z. B. Zeiterfassungsprogramm, Etikett mit Inventarnummer].',
       'Create a tick-off checklist for replacing a company laptop. Environment: [e.g. Windows 11, Microsoft 365, managed with Intune]. Divide it into: before the appointment, during the appointment with the user, after the handover. No more than seven items per part. Consider data backup, sign-in and MFA, printers, special software, docking station, inventory and securely wiping the old device. Mark steps for which I need approval. Special points in our company: [e.g. time recording program, label with inventory number].',
     ],
     check: ['Vergleichen Sie die Liste mit dem Standardablauf Ihrer Firma. Das Altgerät darf erst gelöscht werden, wenn der Benutzer seine Daten am neuen Gerät bestätigt hat.', 'Compare the list with your company’s standard procedure. The old device may only be wiped once the user has confirmed that their data is on the new one.'],

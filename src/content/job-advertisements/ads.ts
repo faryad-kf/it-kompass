@@ -9,7 +9,7 @@ Ihre Aufgaben:
 - Annahme von Störungen und Service Requests per Telefon, E-Mail und Portal
 - Dokumentation in ServiceNow und Einhaltung der SLA
 - Lösung im First-Level-Support, Eskalation an den Second-Level-Support
-- Kennwörter zurücksetzen und Benutzerkonten im Active Directory entsperren
+- Zurücksetzen von Kennwörtern und Entsperren von Benutzerkonten im Active Directory
 - Unterstützung bei Microsoft 365, Outlook, Teams und VPN
 
 Ihr Profil:
@@ -76,7 +76,7 @@ Tasks:
 - Taking part in changes during the maintenance window, on-call duty after training
 
 Requirements:
-- Technical education (college or apprenticeship) or first professional experience in support
+- Technical education (HTL technical college or apprenticeship) or first professional experience in support
 - Solid knowledge of Windows, basic knowledge of Linux
 - Understanding of TCP/IP, VLAN and firewalls
 - Hands-on mentality and team skills
@@ -90,7 +90,7 @@ The minimum salary under the collective agreement is 2,900 euros gross per month
 `Workplace Administrator Microsoft 365 (m/w/d)
 
 Das erwartet Sie:
-- Verwaltung von Benutzern, Gruppen und Lizenzen in Microsoft Entra ID
+- Verwaltung von Benutzern, Gruppen und Lizenzen in Microsoft Entra ID und im Microsoft 365 Admin Center
 - Betrieb von Exchange Online, SharePoint Online und Microsoft Teams
 - Gerätemanagement mit Intune und Windows Autopilot
 - Umsetzung von MFA und Conditional Access gemeinsam mit der IT-Sicherheit
@@ -106,7 +106,7 @@ Das bringen Sie mit:
 `Workplace administrator Microsoft 365 (m/f/d)
 
 What to expect:
-- Managing users, groups and licences in Microsoft Entra ID
+- Managing users, groups and licences in Microsoft Entra ID and the Microsoft 365 admin center
 - Running Exchange Online, SharePoint Online and Microsoft Teams
 - Device management with Intune and Windows Autopilot
 - Implementing MFA and Conditional Access together with IT security
@@ -124,7 +124,7 @@ What you bring:
 
 Deine Aufgaben:
 - Du richtest Laptops, Dockingstations und Drucker ein.
-- Du hilfst im Onboarding neuer Kolleginnen und Kollegen.
+- Du hilfst beim Onboarding neuer Kolleginnen und Kollegen.
 - Du bearbeitest einfache Tickets und schreibst Anleitungen in Confluence.
 - Du unterstützt bei der Inventur der Geräte (Asset Management).
 

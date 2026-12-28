@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { LuArrowLeft, LuCheck, LuLightbulb, LuRotateCcw, LuX } from 'react-icons/lu'
 import type { Bi } from '../types/content'
 import { termById } from '../content'
@@ -36,6 +36,15 @@ function Runner({ lab }: { lab: Lab }) {
   const [solved, setSolved] = useState(false), [slip, setSlip] = useState<Bi | null>(null), [clean, setClean] = useState(true)
   const e = lab.exercises[at] as Exercise<any> | undefined
 
+  // Long lists push the result out of sight: bring the details or the feedback back into view.
+  const box = useRef<HTMLDivElement>(null)
+  const show = (selector: string) => {
+    const el = box.current?.querySelector(selector), r = el?.getBoundingClientRect()
+    if (el && r && (r.top < 60 || r.top > innerHeight - 140)) el.scrollIntoView({ block: 'start' })
+  }
+  useEffect(() => { if (state.selected && !solved) show('.detail') }, [state.selected])
+  useEffect(() => { if (solved || slip) show('.verdict') }, [solved, slip])
+
   const finish = (wasClean: boolean) => { setSolved(true); setSlip(null); recordPractice(exerciseKey(lab, e!), wasClean) }
   const act = (change: (x: any) => any) => {
     const next = change(state)
@@ -51,7 +60,7 @@ function Runner({ lab }: { lab: Lab }) {
     setState((x: any) => prepared(lab, n, { ...x, say: undefined }))
   }
   return (
-    <>
+    <div ref={box}>
       <section className="box task" aria-live="polite">
         <nav className="task-steps" aria-label={t('exercises')}>
           {lab.exercises.map((x, i) => {
@@ -64,7 +73,7 @@ function Runner({ lab }: { lab: Lab }) {
       </section>
       <lab.View state={state} act={act} />
       <p className={`sim-say ${state.say ? (state.say.ok ? 'ok' : 'no') : ''}`} role="status">{state.say && <Label v={state.say.text} />}</p>
-    </>
+    </div>
   )
 }
 const prepared = (lab: Lab, n: number, state: any) => lab.exercises[n]?.prepare?.(state) ?? state

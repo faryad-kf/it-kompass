@@ -46,7 +46,7 @@ const Chip = ({ h }: { h: Hit }) => <a href={`#/lexikon/${h.term.id}`}><StateDot
 function Result({ hits, unknown }: { hits: Hit[]; unknown: string[] }) {
   const s = useProgress(), t = useT(), now = Date.now()
   const today = new Intl.DateTimeFormat('de-AT', { day: 'numeric', month: 'numeric', year: 'numeric' }).format(now)
-  const [name, setName] = useState(`${t('ads').replace(/-?Check| check/i, '')} ${today}`)
+  const [name, setName] = useState(`${t('adName')} ${today}`)
   const state = new Map(hits.map(h => [h.term.id, learningState(s, h.term.id, now)]))
   const open = hits.filter(h => !isKnown(state.get(h.term.id)!) || state.get(h.term.id) === 'review')
   const missing = open.map(h => h.term)

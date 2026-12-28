@@ -115,7 +115,7 @@ export const casesWorkplace: Scenario[] = [
     permissions: ['Entsperren darf der Service Desk nach der Identitätsprüfung. Protokolle der Domain Controller liest meist nur der Second Level.', 'The service desk may unlock after verifying identity. Domain controller logs are usually read only by second level.'],
     escalate: [
       ['Unbekanntes Gerät als Quelle: Sicherheitsteam.', 'Unknown device as the source: security team.'],
-      ['Viele Konten sperren sich gleichzeitig: sofort telefonisch melden.', 'Many accounts lock at the same time: report by phone immediately.'],
+      ['Viele Konten sperren sich gleichzeitig: sofort telefonisch an das Sicherheitsteam melden.', 'Many accounts lock at the same time: report to the security team by phone immediately.'],
       ['Alle Geräte geprüft, Sperre kommt wieder: Second Level.', 'All devices checked, lockout returns: second level.'],
     ],
     workNote: ['Dritte Sperre seit Kennwortänderung am Vortag. Identität per Rückruf bestätigt. Second Level: Ereignis 4740 zeigt den Anmeldeserver des WLAN. Ursache: altes Kennwort im WLAN-Profil des Smartphones. Neu verbunden, Konto 8:41 entsperrt, Anmeldung ok. Kontrolle 9:45: nicht gesperrt.', 'Third lockout since password change the day before. Identity confirmed by callback. Second level: event 4740 shows the Wi-Fi sign-in server. Cause: old password in smartphone Wi-Fi profile. Reconnected, account unlocked 8:41, sign-in ok. Check at 9:45: not locked.'],
@@ -176,7 +176,7 @@ export const casesWorkplace: Scenario[] = [
       ['Eine Bestätigung fehlt oder Angaben widersprechen sich: nichts ändern, Sicherheitsteam einschalten.', 'A confirmation is missing or details do not match: change nothing, involve the security team.'],
       ['Fremde Anmeldungen im Protokoll: als Sicherheitsvorfall melden.', 'Unknown sign-ins in the log: report as a security incident.'],
     ],
-    workNote: ['Neues privates Smartphone, Authenticator nicht übertragen, altes Gerät laut Benutzerin zurückgesetzt. Rückruf hinterlegte Nummer 10:06, Bestätigung Führungskraft Hr. Reiter 10:09. Protokoll unauffällig. Alte Methode gelöscht, Sitzungen widerrufen, Zugriffspass 60 Min. ausgestellt. App und Sicherheitsschlüssel registriert, Test ok.', 'New private smartphone, Authenticator not transferred, old device reset according to user. Callback to number on file 10:06, confirmation by manager Mr Reiter 10:09. Log shows nothing unusual. Old method deleted, sessions revoked, access pass issued for 60 min. App and security key registered, test ok.'],
+    workNote: ['Neues privates Smartphone, Authenticator nicht übertragen, altes Gerät laut Benutzerin zurückgesetzt. Rückruf hinterlegte Nummer 10:06, Bestätigung Führungskraft Hr. Reiter 10:09. Protokoll unauffällig. Alte Methode gelöscht, Sitzungen widerrufen, Zugriffspass 60 Min. ausgestellt. App und Reservemethode registriert, Test ok.', 'New private smartphone, Authenticator not transferred, old device reset according to user. Callback to number on file 10:06, confirmation by manager Mr Reiter 10:09. Log shows nothing unusual. Old method deleted, sessions revoked, access pass issued for 60 min. App and backup method registered, test ok.'],
     reply: ['Guten Tag Frau Lindner, Ihre neue App ist eingerichtet, die alte Verbindung gelöscht. Danke für Ihre Geduld bei der Prüfung, sie schützt Ihr Konto. Melden Sie sich beim nächsten Wechsel bitte, bevor Sie das alte Gerät abgeben. Viel Erfolg bei der Präsentation! Ihr Service Desk', 'Hello Ms Lindner, your new app is set up and the old connection has been deleted. Thank you for your patience during the check; it protects your account. Next time, please contact us before you hand over the old device. Good luck with your presentation! Your service desk'],
     verify: ['Frau Lindner meldet sich neu an und bestätigt mit dem neuen Handy. In Entra stehen nur noch die neuen Methoden.', 'Ms Lindner signs in again and confirms with the new phone. Entra lists only the new methods.'],
     terms: ['mfa', 'identity-verification', 'microsoft-entra-id', 'social-engineering', 'authentication', 'security-incident'],
@@ -487,7 +487,7 @@ export const casesWorkplace: Scenario[] = [
     known: [
       ['P: verweist auf \\\\FS01\\Projekte, der Server läuft.', 'P: points to \\\\FS01\\Projekte; the server is running.'],
       ['Herr Aydin ist Mitglied der richtigen Gruppe.', 'Mr Aydin is a member of the right group.'],
-      ['Sein Laptop hat heute den Platz gewechselt und nutzt WLAN statt Kabel.', 'His laptop is at a different desk today and uses Wi-Fi instead of a cable.'],
+      ['Er sitzt heute an einem anderen Platz und nutzt WLAN statt Kabel.', 'He is at a different desk today and uses Wi-Fi instead of a cable.'],
     ],
     ask: [
       ['Mit welchem WLAN sind Sie gerade verbunden?', 'Which Wi-Fi are you connected to right now?'],
@@ -537,7 +537,7 @@ export const casesWorkplace: Scenario[] = [
       ['Mehrere Laptops wechseln von selbst ins Gästenetz: Netzwerkteam.', 'Several laptops switch to the guest network by themselves: network team.'],
     ],
     workNote: ['P: (\\\\FS01\\Projekte) nicht erreichbar, nur ein Benutzer. Meldung „Netzwerkpfad nicht gefunden“. Laptop nach Platzwechsel im WLAN Firma-Gast. Mit Firmen-WLAN verbunden, FS01 antwortet, P: geöffnet und Testdatei gespeichert. Automatisches Verbinden mit Gästenetz deaktiviert. Keine Rechte geändert.', 'P: (\\\\FS01\\Projekte) unavailable, one user only. Message "network path not found". Laptop on Firma-Gast Wi-Fi after change of desk. Connected to company Wi-Fi, FS01 responds, P: opened and test file saved. Automatic connection to guest network disabled. No permissions changed.'],
-    reply: ['Guten Tag Herr Aydin, Ihr Laptop war mit dem Gäste-WLAN verbunden. Dort funktioniert das Internet, unsere Laufwerke sind aber absichtlich nicht erreichbar. Er verbindet sich jetzt wieder automatisch mit dem Firmennetz. Freundliche Grüße, Ihr Service Desk', 'Hello Mr Aydin, your laptop was connected to the guest Wi-Fi. The internet works there, but our network drives cannot be reached on purpose. It now connects to the company network automatically again. Kind regards, your service desk'],
+    reply: ['Guten Tag Herr Aydin, Ihr Laptop war mit dem Gäste-WLAN verbunden. Dort funktioniert das Internet, unsere Laufwerke sind aber absichtlich nicht erreichbar. Er verbindet sich jetzt wieder automatisch mit dem Firmennetz. Freundliche Grüße, Ihr Service Desk', 'Hello Mr Aydin, your laptop was connected to the guest Wi-Fi. The internet works there, but our network drives are deliberately not available from it. It now connects to the company network automatically again. Kind regards, your service desk'],
     verify: ['Herr Aydin öffnet und speichert eine Datei auf P:, auch nach einem Neustart.', 'Mr Aydin opens and saves a file on P:, also after a restart.'],
     terms: ['mapped-drive', 'file-server', 'wlan', 'ip-address', 'ntfs-permissions', 'icmp-ping', 'dns'],
   },
@@ -585,8 +585,8 @@ export const casesWorkplace: Scenario[] = [
     ],
     steps: [
       { action: ['Im Task-Manager nach Auslastung sortieren.', 'Sort by load in Task Manager.'], why: ['Sie sehen, welcher Bereich wirklich bremst.', 'You see which area is really slowing things down.'] },
-      { action: ['Offene Dateien speichern lassen, dann neu starten.', 'Have open files saved, then restart.'], why: ['Updates werden fertig, Speicher wird frei.', 'Updates finish and memory is released.'] },
-      { action: ['Speicherplatz mit dem Benutzer aufräumen.', 'Clean up disk space with the user.'], why: ['Windows braucht freien Platz für Updates und Auslagerung.', 'Windows needs free space for updates and paging.'] },
+      { action: ['Speicherplatz mit dem Benutzer aufräumen.', 'Clean up disk space with the user.'], why: ['Windows braucht freien Platz für Updates und die Auslagerungsdatei.', 'Windows needs free space for updates and the paging file.'] },
+      { action: ['Offene Dateien speichern lassen, dann neu starten.', 'Have open files saved, then restart.'], why: ['Updates werden fertig, Arbeitsspeicher wird frei.', 'Updates finish and memory is released.'] },
       { action: ['Unnötige Autostart-Programme deaktivieren.', 'Disable unnecessary startup programs.'], why: ['Die Anmeldung wird spürbar schneller.', 'Sign-in becomes noticeably faster.'] },
       { action: ['Virenschutzstatus und Ereignisanzeige ansehen.', 'Check antivirus status and Event Viewer.'], why: ['So übersehen Sie weder Schadsoftware noch Datenträgerfehler.', 'You then miss neither malware nor disk errors.'] },
       { action: ['Startzeit vorher und nachher notieren.', 'Note the start time before and after.'], why: ['Zahlen überzeugen mehr als ein Gefühl.', 'Numbers are more convincing than a feeling.'] },
@@ -635,7 +635,7 @@ export const casesWorkplace: Scenario[] = [
         ],
       },
       {
-        question: ['Ihr Teamleiter Herr Lechner genehmigt die Lizenz. Wie installieren Sie?', 'Her team lead Mr Lechner approves the licence. How do you install?'],
+        question: ['Herr Lechner, der Teamleiter von Frau Özdemir, genehmigt die Lizenz. Wie installieren Sie das Programm?', 'Mr Lechner, Ms Özdemir’s team lead, approves the licence. How do you install the program?'],
         options: [
           { text: ['Das geprüfte Paket über die Softwareverteilung zuweisen.', 'Assign the tested package through software deployment.'], feedback: ['Richtige Version, automatische Updates, Lizenz korrekt gezählt. Niemand braucht dafür Adminrechte am Gerät.', 'Right version, automatic updates, licence counted correctly. Nobody needs admin rights on the device.'] },
           { text: ['Das Programm vom Rechner einer Kollegin kopieren, samt Lizenzschlüssel.', 'Copy the program from a colleague’s computer, including the licence key.'], feedback: ['Das verletzt die Lizenzbedingungen und läuft oft trotzdem nicht. Bei einer Prüfung zahlt die Firma.', 'This breaches the licence terms and often does not even work. In an audit the company pays.'] },
@@ -651,7 +651,7 @@ export const casesWorkplace: Scenario[] = [
       { action: ['Eine echte Zeichnung öffnen lassen.', 'Have a real drawing opened.'], why: ['Installiert heißt nicht automatisch einsatzbereit.', 'Installed does not automatically mean ready for use.'] },
     ],
     alternative: ['Viele Firmen haben ein Werkzeug, das einzelne Installationen zeitlich begrenzt und protokolliert freigibt. Dann ist auch dieser Weg sauber.', 'Many companies have a tool that approves individual installations for a limited time and logs them. That is then a proper way too.'],
-    permissions: ['Katalogsoftware installiert der Service Desk nach Genehmigung durch die Kostenstelle. Neue Software prüfen vorher IT-Sicherheit und Lizenzmanagement.', 'The service desk installs catalogue software after approval by the cost centre. New software is first checked by IT security and licence management.'],
+    permissions: ['Katalogsoftware installiert der Service Desk nach Genehmigung durch die verantwortliche Person der Kostenstelle. Neue Software prüfen vorher IT-Sicherheit und Lizenzmanagement.', 'The service desk installs catalogue software after approval by the person responsible for the cost centre. New software is first checked by IT security and licence management.'],
     escalate: [
       ['Die Datei wurde bereits gestartet und etwas wirkt auffällig: Sicherheitsteam.', 'The file has already been run and something looks suspicious: security team.'],
       ['Benötigtes Programm fehlt im Katalog: Antrag auf Prüfung und Aufnahme stellen.', 'The required program is not in the catalogue: request a review and its addition.'],
@@ -688,7 +688,7 @@ export const casesWorkplace: Scenario[] = [
       {
         question: ['Was muss vor der Übergabe passieren?', 'What has to happen before the handover?'],
         options: [
-          { text: ['Mit Herrn Berger alle lokalen Daten suchen, nach OneDrive oder SharePoint verschieben und prüfen.', 'Find all local data with Mr Berger, move it to OneDrive or SharePoint and check it.'], feedback: ['Datenverlust ist beim Gerätetausch das größte Risiko. Ist alles in der Cloud, kommt es auf dem neuen Laptop von selbst an.', 'Data loss is the biggest risk when replacing a device. Once everything is in the cloud, it arrives on the new laptop by itself.'] },
+          { text: ['Mit Herrn Berger alle lokalen Daten suchen, nach OneDrive oder SharePoint verschieben und prüfen.', 'Find all local data with Mr Berger, move it to OneDrive or SharePoint and check it.'], feedback: ['Datenverlust ist beim Gerätetausch das größte Risiko. Was in der Cloud liegt, ist nach der Anmeldung auch auf dem neuen Laptop erreichbar.', 'Data loss is the biggest risk when replacing a device. Whatever is in the cloud can also be reached from the new laptop after signing in.'] },
           { text: ['Davon ausgehen, dass OneDrive alles gesichert hat.', 'Assume that OneDrive has saved everything.'], feedback: ['OneDrive sichert nur ausgewählte Ordner. C:\\Projekte wäre verloren, und das fällt erst beim Kunden auf.', 'OneDrive only covers selected folders. C:\\Projekte would be lost, and nobody would notice until the customer visit.'] },
           { text: ['Alles auf eine private USB-Festplatte kopieren.', 'Copy everything to a private USB drive.'], feedback: ['Kundendaten lägen dann unverschlüsselt auf einem privaten Gerät. Ist die Leitung zu langsam, nehmen Sie einen verschlüsselten Datenträger der Firma.', 'Customer data would then be unencrypted on a private device. If the connection is too slow, use an encrypted company drive.'] },
         ],
@@ -825,7 +825,7 @@ export const casesWorkplace: Scenario[] = [
       },
     ],
     steps: [
-      { action: ['Austritt und Uhrzeit bei der Personalabteilung bestätigen lassen.', 'Have HR confirm the departure and the time.'], why: ['Ein Anruf allein ist kein Auftrag zum Sperren.', 'A phone call alone is not an order to block someone.'] },
+      { action: ['Austritt und Uhrzeit bei der Personalabteilung bestätigen lassen.', 'Have HR confirm the departure and the time.'], why: ['Ein Anruf allein ist kein Auftrag zum Sperren.', 'A phone call alone is not enough to block an account.'] },
       { action: ['Geschäftliche Dateien vor dem letzten Tag an das Team übergeben lassen.', 'Have business files handed over to the team before the last day.'], why: ['Herr Fuchs weiß am besten, was wichtig ist.', 'Mr Fuchs knows best what is important.'] },
       { action: ['Zum vereinbarten Zeitpunkt Konto deaktivieren, Sitzungen und VPN beenden.', 'At the agreed time disable the account and end sessions and VPN.'], why: ['Alle Wege müssen gleichzeitig zu sein.', 'All routes have to be closed at the same time.'] },
       { action: ['Gemeinsame Kennwörter ändern.', 'Change shared passwords.'], why: ['Sie funktionieren auch ohne sein Konto.', 'They work even without his account.'] },
@@ -834,7 +834,7 @@ export const casesWorkplace: Scenario[] = [
       { action: ['Löschtermin nach Firmenregel eintragen.', 'Enter the deletion date according to company rules.'], why: ['Daten bleiben so lange wie nötig, nicht für immer.', 'Data is kept as long as necessary, not forever.'] },
     ],
     alternative: ['Manche Firmen setzen im Active Directory vorab ein Ablaufdatum. Sitzungen in der Cloud beendet das allein nicht, sie werden zusätzlich widerrufen.', 'Some companies set an expiry date in Active Directory in advance. That alone does not end cloud sessions; they are revoked as well.'],
-    permissions: ['Auftraggeber ist die Personalabteilung. Zugriff auf Postfach oder OneDrive gibt es nur mit Freigabe nach Firmenregel, in der Regel mit dem Datenschutz.', 'HR gives the order. Access to mailbox or OneDrive is granted only with approval under company rules, usually involving data protection.'],
+    permissions: ['Auftraggeber ist die Personalabteilung. Zugriff auf Postfach oder OneDrive gibt es nur mit Freigabe nach Firmenregel, in der Regel mit dem Datenschutz.', 'The request comes from HR. Access to mailbox or OneDrive is granted only with approval under company rules, usually involving data protection.'],
     escalate: [
       ['Fristlose Kündigung oder Streit: sofortige Sperre mit Personalabteilung und Sicherheitsteam abstimmen.', 'Dismissal without notice or a dispute: coordinate immediate blocking with HR and the security team.'],
       ['Auffällig große Downloads vor dem Austritt: Sicherheitsteam, nicht selbst nachforschen.', 'Unusually large downloads before departure: security team, do not investigate yourself.'],
