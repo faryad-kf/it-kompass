@@ -22,7 +22,7 @@ const server = createServer(async (q, r) => {
     if (old && path.endsWith('/sw.js')) body = Buffer.from(String(body).replace(/it-kompass-\d[^'"]*/, 'it-kompass-0.1.1-aaaaaaaaaa'))
     if (path.endsWith('/leer.html')) throw 0
     r.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-cache' }).end(body)
-  } catch { r.writeHead(path.endsWith('/leer.html') ? 200 : 404, { 'content-type': 'text/html' }).end(path.endsWith('/leer.html') ? '<!DOCTYPE html><title>leer</title>' : '') }
+  } catch { r.writeHead(path.endsWith('/leer.html') ? 200 : 404, { 'content-type': 'text/html' }).end(path.endsWith('/leer.html') ? '<!DOCTYPE html><title>leer</title><link rel="icon" href="data:,">' : '') }
 }).listen(0)
 const base = `http://localhost:${server.address().port}/it-kompass/`
 const shots = 'e2e/screenshots'
@@ -151,7 +151,7 @@ await step('dictionary: filters, and "back" returns to the same place', async ()
   await item.click()
   await p.locator('.entry-head').waitFor(); await p.waitForTimeout(80)
   assert.equal(await p.evaluate(() => scrollY), 0)
-  await p.getByRole('button', { name: 'Zurück' }).click()
+  await p.getByRole('button', { name: 'Zurück', exact: true }).click()
   await p.locator('.filters').waitFor(); await p.waitForTimeout(400)
   const after = await p.evaluate(() => scrollY)
   assert.ok(Math.abs(after - before) < 60, `scroll position ${before} became ${after}`)
@@ -239,7 +239,7 @@ await step('unknown addresses lead somewhere sensible', async () => {
 })
 
 await step('all controls have a name, images and fields are labelled', async () => {
-  for (const to of ['', 'heute', 'lexikon', 'lexikon/dns', 'karten', 'quiz', 'deutsch', 'interview', 'labor', 'labor/service-desk', 'labor/active-directory', 'labor/microsoft-365', 'praxisfall/vpn-fails', 'stellen', 'prompts', 'lernpfade', 'fortschritt', 'einstellungen']) {
+  for (const to of ['', 'heute', 'lexikon', 'lexikon/dns', 'karten', 'quiz', 'deutsch', 'interview', 'labor', 'labor/service-desk', 'labor/active-directory', 'labor/microsoft-365', 'praxisfall/vpn-not-connecting', 'stellen', 'prompts', 'lernpfade', 'fortschritt', 'einstellungen']) {
     await open(to); await p.locator('h1').first().waitFor()
     const bad = await p.evaluate(() => [...document.querySelectorAll('button, a[href], input:not([type=file]), select, textarea')].filter(e => !(e.textContent?.trim() || e.getAttribute('aria-label') || e.labels?.length)).map(e => e.outerHTML.slice(0, 120)))
     assert.deepEqual(bad, [], to)
@@ -252,7 +252,7 @@ await step('text contrast is at least 4.5:1 in both themes', async () => {
     await p.locator('.seg.lang button').nth(0).click()
     await open('einstellungen'); await p.getByRole('button', { name: theme, exact: true }).click()
     await p.locator('.seg.lang button').nth(lang).click()
-    for (const to of ['', 'heute', 'lexikon', 'lexikon/active-directory', 'karten', 'quiz', 'deutsch', 'labor', 'labor/service-desk', 'labor/monitoring', 'labor/virtualisation', 'praxisfall/vpn-fails', 'stellen', 'prompts', 'fortschritt', 'einstellungen']) {
+    for (const to of ['', 'heute', 'lexikon', 'lexikon/active-directory', 'karten', 'quiz', 'deutsch', 'labor', 'labor/service-desk', 'labor/monitoring', 'labor/virtualisation', 'praxisfall/vpn-not-connecting', 'stellen', 'prompts', 'fortschritt', 'einstellungen']) {
       await open(to); await p.locator('h1').first().waitFor()
       const bad = await p.evaluate(() => {
         const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
@@ -307,7 +307,7 @@ await step('service desk: ticket is taken, explained and answered', async () => 
   for (const id of ['monitoring', 'virtualisation', 'microsoft-365']) { await open(`labor/${id}`); await p.locator('.sim').waitFor(); await p.locator('.queue button, .hosts button').first().click(); await p.locator('.detail').waitFor(); await p.screenshot({ path: `${shots}/labor-${id}.png`, fullPage: true }) }
 })
 await step('practical case from report to documentation', async () => {
-  await open('praxisfall/vpn-fails')
+  await open('praxisfall/vpn-not-connecting')
   for (let d = 1; d <= 2; d++) {
     await p.getByText(`Entscheidung ${d}`).waitFor()
     const box = p.locator('.task').nth(d - 1)
@@ -326,7 +326,7 @@ await step('job advertisement: recognised, kept private, turned into a study col
   await p.getByText('FortiGate', { exact: true }).waitFor()
   await p.screenshot({ path: `${shots}/stellenanzeige.png`, fullPage: true })
   await p.locator('.ad-group').getByRole('link', { name: 'Citrix' }).click(); await p.locator('.entry-head').waitFor()
-  await p.getByRole('button', { name: 'Zurück' }).click(); await p.getByText(/^\d+ Begriffe erkannt$/).waitFor()
+  await p.getByRole('button', { name: 'Zurück', exact: true }).click(); await p.getByText(/^\d+ Begriffe erkannt$/).waitFor()
   await p.fill('#collection-name', 'Stelle in Linz')
   await p.getByRole('button', { name: 'Diese Begriffe lernen' }).click()
   await p.getByRole('heading', { level: 1, name: 'Stelle in Linz' }).waitFor()
@@ -350,6 +350,7 @@ const visitor = async run => { const c = await browser.newContext({ viewport: { 
 const HOUR = 3_600_000
 await step('a finished path says so and offers the next one instead of adding other terms', () => visitor(async v => {
   await v.goto(`${base}#/lernpfade/express`)
+  await v.locator('.chips a').first().waitFor()
   const ids = await v.locator('.chips a').evaluateAll(l => l.map(a => a.getAttribute('href').split('/').pop()))
   const card = (id, face) => ({ id: `t:${id}:${face}`, due: Date.now() + 90 * HOUR, stability: 9, difficulty: 5, reps: 2, lapses: 0, last: Date.now() - HOUR, lastRating: 3 })
   const data = { settings: { id: 'settings', lang: 'de', theme: 'system', newPerDay: 5, reviewsPerDay: 20, activePath: 'express' }, terms: [], cards: ids.flatMap(i => [card(i, 'def'), card(i, 'rev')]), days: [] }
@@ -418,7 +419,7 @@ for (const [name, width, height] of [['handy', 360, 740], ['tablet', 768, 1024]]
   watch(m)
   for (const lang of [0, 2]) {
     await m.goto(base); await m.locator('.seg.lang button').nth(lang).click()
-    for (const to of ['', 'heute', 'lernpfade', 'lernpfade/first-support-job', 'lexikon', 'lexikon/active-directory', 'lexikon/dns?neu=dns,dhcp', 'karten', 'karten/network', 'quiz', 'quiz/faelle', 'deutsch', 'interview', 'interview/dns', 'labor', 'labor/service-desk', 'labor/monitoring', 'labor/active-directory', 'labor/virtualisation', 'labor/microsoft-365', 'praxisfall/vpn-fails', 'stellen', 'prompts', 'favoriten', 'fortschritt', 'einstellungen']) {
+    for (const to of ['', 'heute', 'lernpfade', 'lernpfade/first-support-job', 'lexikon', 'lexikon/active-directory', 'lexikon/dns?neu=dns,dhcp', 'karten', 'karten/network', 'quiz', 'quiz/faelle', 'deutsch', 'interview', 'interview/dns', 'labor', 'labor/service-desk', 'labor/monitoring', 'labor/active-directory', 'labor/virtualisation', 'labor/microsoft-365', 'praxisfall/vpn-not-connecting', 'stellen', 'prompts', 'favoriten', 'fortschritt', 'einstellungen']) {
       await m.goto(`${base}#/${to}`); await m.waitForTimeout(50)
       assert.deepEqual(await m.evaluate(() => [...document.querySelectorAll('.top button')].filter(b => b.checkVisibility() && b.getBoundingClientRect().right > innerWidth).length), 0, `header at ${to}`)
       const cut = await m.evaluate(() => { const s = document.querySelector('.seg.lang'); return s.scrollWidth - s.clientWidth })

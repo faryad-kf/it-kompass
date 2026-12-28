@@ -1,6 +1,6 @@
 {
   "name": "it-kompass",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Interaktive Lernplattform für den Einstieg in den IT-Support (Deutsch und Englisch)",
@@ -13,9 +13,12 @@
     "links": "node scripts/run.mjs scripts/check-links.ts",
     "test": "node scripts/test.mjs",
     "test:e2e": "node e2e/run.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:live": "node e2e/live.mjs"
   },
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
     "react": "19.2.8",
     "react-dom": "19.2.8",

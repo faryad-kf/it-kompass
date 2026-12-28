@@ -46,7 +46,7 @@ export const casesOperations: Scenario[] = [
     steps: [
       { action: ['Klären, welche Stockwerke und Seiten betroffen sind.', 'Clarify which floors and pages are affected.'], why: ['Ein klares Muster grenzt die Ursache ein.', 'A clear pattern narrows down the cause.'] },
       { action: ['Den Server über seine IP-Adresse testen.', 'Test the server by its IP address.'], why: ['Klappt das, fehlt nur die Namensauflösung.', 'If that works, only name resolution is missing.'] },
-      { action: ['nslookup intranet.firma.at auf beiden PCs ausführen.', 'Run nslookup intranet.firma.at on both PCs.'], why: ['Unterschiedliche Antworten zeigen, dass verschiedene DNS-Server gefragt werden.', 'Different answers show that different DNS servers are being asked.'] },
+      { action: ['nslookup intranet.firma.example auf beiden PCs ausführen.', 'Run nslookup intranet.firma.example on both PCs.'], why: ['Unterschiedliche Antworten zeigen, dass verschiedene DNS-Server gefragt werden.', 'Different answers show that different DNS servers are being asked.'] },
       { action: ['Befund mit Screenshots an das Netzwerkteam übergeben.', 'Hand over the finding with screenshots to the network team.'], why: ['Das Team kann sofort korrigieren, ohne neu zu suchen.', 'The team can correct it at once without searching again.'] },
       { action: ['Nach der Korrektur ipconfig /renew und ipconfig /flushdns ausführen.', 'After the correction, run ipconfig /renew and ipconfig /flushdns.'], why: ['Der PC holt neue Einstellungen und vergisst alte Antworten.', 'The PC fetches new settings and forgets old answers.'] },
     ],
@@ -63,7 +63,7 @@ export const casesOperations: Scenario[] = [
   {
     id: 'expired-certificate', area: 'security', level: 'intermediate',
     title: ['Zertifikat des Kundenportals abgelaufen', 'Customer portal certificate has expired'],
-    problem: ['Montag, 7:40 Uhr. Der Vertrieb meldet: „Mehrere Kunden rufen an. Auf portal.firma.at erscheint eine Warnung, dass die Verbindung nicht sicher ist. Der Fehlercode lautet NET::ERR_CERT_DATE_INVALID. Was sollen wir ihnen sagen?“', 'Monday, 7:40. Sales reports: "Several customers are calling. A warning on portal.firma.at says that the connection is not secure. The error code is NET::ERR_CERT_DATE_INVALID. What should we tell them?"'],
+    problem: ['Montag, 7:40 Uhr. Der Vertrieb meldet: „Mehrere Kunden rufen an. Auf portal.firma.example erscheint eine Warnung, dass die Verbindung nicht sicher ist. Der Fehlercode lautet NET::ERR_CERT_DATE_INVALID. Was sollen wir ihnen sagen?“', 'Monday, 7:40. Sales reports: "Several customers are calling. A warning on portal.firma.example says that the connection is not secure. The error code is NET::ERR_CERT_DATE_INVALID. What should we tell them?"'],
     known: [
       ['Laut Browser ist das Zertifikat am Sonntag um 23:59 Uhr abgelaufen.', 'According to the browser, the certificate expired on Sunday at 23:59.'],
       ['Webserver WEB01 läuft, die Anwendung ist fehlerfrei.', 'Web server WEB01 is running, the application has no errors.'],
@@ -76,7 +76,7 @@ export const casesOperations: Scenario[] = [
     ],
     tools: [
       ['Zertifikatsansicht im Browser: zeigt Ablaufdatum, Namen und Aussteller', 'Certificate view in the browser: shows expiry date, names and issuer'],
-      ['openssl s_client -connect portal.firma.at:443: zeigt, welches Zertifikat der Server wirklich ausliefert', 'openssl s_client -connect portal.firma.at:443: shows which certificate the server really delivers'],
+      ['openssl s_client -connect portal.firma.example:443: zeigt, welches Zertifikat der Server wirklich ausliefert', 'openssl s_client -connect portal.firma.example:443: shows which certificate the server really delivers'],
     ],
     causes: [
       ['Die Erneuerung wurde vergessen, die Erinnerung ging an eine frühere Kollegin.', 'The renewal was forgotten; the reminder went to a former colleague.'],
@@ -114,7 +114,7 @@ export const casesOperations: Scenario[] = [
       ['Die zuständige Person ist 30 Minuten lang nicht erreichbar.', 'The responsible person cannot be reached for 30 minutes.'],
       ['Dasselbe Zertifikat wird auch von VPN oder E-Mail genutzt.', 'The same certificate is also used by VPN or email.'],
     ],
-    workNote: ['Zertifikat portal.firma.at seit So 23:59 abgelaufen, alle Besucher betroffen. WEB01 und Anwendung ok. Vertrieb 7:50 informiert: keine Anmeldung trotz Warnung. Fr. Hofer (Portal) erreicht, neues Zertifikat angefordert. Notfall-Change angelegt, Freigabe Hofer 8:20. Offen: Einspielen durch Webteam, Test extern, Ablaufdatum ins Monitoring.', 'Certificate portal.firma.at expired Sun 23:59, all visitors affected. WEB01 and application ok. Sales informed 7:50: no sign-in despite warning. Reached Ms Hofer (portal), new certificate requested. Emergency change created, approval Hofer 8:20. Open: installation by web team, external test, expiry date into monitoring.'],
+    workNote: ['Zertifikat portal.firma.example seit So 23:59 abgelaufen, alle Besucher betroffen. WEB01 und Anwendung ok. Vertrieb 7:50 informiert: keine Anmeldung trotz Warnung. Fr. Hofer (Portal) erreicht, neues Zertifikat angefordert. Notfall-Change angelegt, Freigabe Hofer 8:20. Offen: Einspielen durch Webteam, Test extern, Ablaufdatum ins Monitoring.', 'Certificate portal.firma.example expired Sun 23:59, all visitors affected. WEB01 and application ok. Sales informed 7:50: no sign-in despite warning. Reached Ms Hofer (portal), new certificate requested. Emergency change created, approval Hofer 8:20. Open: installation by web team, external test, expiry date into monitoring.'],
     reply: ['Guten Morgen, das Sicherheitszertifikat unseres Kundenportals ist abgelaufen. Wir tauschen es heute Vormittag aus. Bitten Sie die Kunden, sich bis dahin nicht anzumelden. Dringende Bestellungen nehmen Sie bitte telefonisch auf. Wir melden uns spätestens um 10 Uhr.', 'Good morning, the security certificate of our customer portal has expired. We are replacing it this morning. Please ask customers not to sign in until then. Please take urgent orders by phone. We will update you by 10:00 at the latest.'],
     verify: ['Der Browser zeigt keine Warnung und ein neues Ablaufdatum, auch über ein Mobilfunknetz von außen. Ein Kunde oder der Vertrieb bestätigt die Anmeldung.', 'The browser shows no warning and a new expiry date, also from outside over a mobile network. A customer or sales confirms that sign-in works.'],
     terms: ['digital-certificate', 'tls', 'https', 'web-server', 'change-request', 'monitoring'],

@@ -54,7 +54,7 @@ export const network: Term[] = [
   {
     id: 'dns', name: 'DNS', full: 'Domain Name System', aliases: ['DNS-Server', 'Namensauflösung', 'Name Resolution'], wording: ['Namensauflösung', 'Name resolution'],
     category: 'network', level: 'beginner', priority: 1,
-    definition: ['Dienst, der Namen wie intranet.firma.at in IP-Adressen übersetzt', 'Service that translates names such as intranet.firma.at into IP addresses'],
+    definition: ['Dienst, der Namen wie intranet.firma.example in IP-Adressen übersetzt', 'Service that translates names such as intranet.firma.example into IP addresses'],
     explanation: ['Menschen merken sich Namen, Computer brauchen Nummern. DNS ist das Telefonbuch dazwischen. In Firmen gibt es eigene DNS-Server für interne Namen; auch die Anmeldung am Active Directory hängt davon ab. Ergebnisse werden eine Zeit lang gespeichert (Cache), deshalb wirken Änderungen nicht immer sofort.', 'People remember names, computers need numbers. DNS is the phone book in between. Companies have their own DNS servers for internal names; signing in to Active Directory depends on it too. Results are stored for a while (cache), so changes do not always take effect immediately.'],
     uses: [['Webseiten und Server über Namen erreichen', 'Reaching websites and servers by name'], ['Domänencontroller finden', 'Finding domain controllers'], ['E-Mails an den richtigen Server leiten', 'Directing emails to the right server']],
     who: ['Alle Geräte; Netzwerk- und Serveradministratoren verwalten die Einträge.', 'All devices; network and server administrators manage the records.'],
@@ -65,7 +65,7 @@ export const network: Term[] = [
     spoken: ['Es ist fast immer DNS. Mach mal ein nslookup.', 'It is almost always DNS. Run an nslookup.'],
     jobAd: ['Kenntnisse der gängigen Netzwerkdienste wie DNS und DHCP.', 'Knowledge of common network services such as DNS and DHCP.'],
     interview: { question: ['Was ist der Unterschied zwischen DNS und DHCP?', 'What is the difference between DNS and DHCP?'], answer: ['DNS übersetzt Namen in IP-Adressen. DHCP verteilt IP-Adressen automatisch an Geräte. Ein Gerät bekommt also zuerst per DHCP seine Adresse und nutzt danach DNS, um Server über Namen zu finden.', 'DNS translates names into IP addresses. DHCP automatically assigns IP addresses to devices. So a device first gets its address by DHCP and then uses DNS to find servers by name.'] },
-    commands: [{ code: 'nslookup intranet.firma.at', note: ['Fragt den DNS-Server nach einem Namen. Ändert nichts.', 'Asks the DNS server for a name. Changes nothing.'] }, { code: 'ipconfig /flushdns', note: ['Leert den lokalen DNS-Cache. Ungefährlich, die Einträge werden neu abgefragt.', 'Clears the local DNS cache. Harmless; the entries are queried again.'] }],
+    commands: [{ code: 'nslookup intranet.firma.example', note: ['Fragt den DNS-Server nach einem Namen. Ändert nichts.', 'Asks the DNS server for a name. Changes nothing.'] }, { code: 'ipconfig /flushdns', note: ['Leert den lokalen DNS-Cache. Ungefährlich, die Einträge werden neu abgefragt.', 'Clears the local DNS cache. Harmless; the entries are queried again.'] }],
     related: ['dhcp', 'ip-address', 'domain-controller', 'exchange-online'], prerequisites: ['ip-address'], resources: [{ label: 'Cloudflare Learning: What is DNS?', url: 'https://www.cloudflare.com/learning/dns/what-is-dns/', lang: 'en' }], reviewed,
   },
   {

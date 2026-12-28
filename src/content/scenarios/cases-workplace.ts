@@ -244,7 +244,7 @@ export const casesWorkplace: Scenario[] = [
   },
   {
     id: 'shared-mailbox-access', title: ['Zugriff auf ein Funktionspostfach', 'Access to a shared mailbox'], area: 'm365', level: 'beginner',
-    problem: ['Anfrage im Portal: „Ich vertrete ab Montag vier Wochen lang Frau Seidl. Bitte geben Sie mir Zugriff auf rechnung@firma.at, am besten gleich so, dass ich auch antworten kann. Meine Chefin weiß Bescheid. Karim Haddad, Vertriebsinnendienst“', 'Portal request: "From Monday I am covering for Ms Seidl for four weeks. Please give me access to rechnung@firma.at, ideally so that I can reply as well. My boss knows about it. Karim Haddad, sales support"'],
+    problem: ['Anfrage im Portal: „Ich vertrete ab Montag vier Wochen lang Frau Seidl. Bitte geben Sie mir Zugriff auf rechnung@firma.example, am besten gleich so, dass ich auch antworten kann. Meine Chefin weiß Bescheid. Karim Haddad, Vertriebsinnendienst“', 'Portal request: "From Monday I am covering for Ms Seidl for four weeks. Please give me access to rechnung@firma.example, ideally so that I can reply as well. My boss knows about it. Karim Haddad, sales support"'],
     known: [
       ['Verantwortlich für das Postfach ist Frau Brandl, Leiterin der Buchhaltung.', 'The person responsible for the mailbox is Ms Brandl, head of accounting.'],
       ['Eine Genehmigung liegt nicht bei.', 'No approval is attached.'],
@@ -298,8 +298,8 @@ export const casesWorkplace: Scenario[] = [
       ['Gewünscht ist das persönliche Postfach eines Kollegen: Personalabteilung und Datenschutz einbeziehen.', 'The request is for a colleague’s personal mailbox: involve HR and data protection.'],
     ],
     workNote: ['K. Haddad vertritt Fr. Seidl, 4 Wochen. Schriftliche Genehmigung von Fr. Brandl (Postfachverantwortliche) liegt im Ticket, Umfang: lesen und antworten. Vollzugriff und „Senden als“ auf rechnung@ gesetzt. Testmail ok. Aufgabe zum Entfernen der Rechte zum Enddatum angelegt.', 'K. Haddad covering for Ms Seidl, 4 weeks. Written approval from Ms Brandl (mailbox owner) is in the ticket, scope: read and reply. Full Access and Send As set on rechnung@. Test email ok. Task created to remove permissions on the end date.'],
-    reply: ['Guten Tag Herr Haddad, Frau Brandl hat zugestimmt, und Ihr Zugriff auf rechnung@firma.at ist eingerichtet. Bitte starten Sie Outlook neu und wählen Sie beim Antworten im Feld „Von“ die Rechnungsadresse. Der Zugriff endet nach vier Wochen. Freundliche Grüße, Ihr Service Desk', 'Hello Mr Haddad, Ms Brandl has agreed, and your access to rechnung@firma.at has been set up. Please restart Outlook and choose the invoice address in the "From" field when replying. Access ends after four weeks. Kind regards, your service desk'],
-    verify: ['Herr Haddad sieht das Postfach in Outlook, und seine Testmail kommt mit der Adresse rechnung@firma.at an.', 'Mr Haddad sees the mailbox in Outlook, and his test email arrives with the address rechnung@firma.at.'],
+    reply: ['Guten Tag Herr Haddad, Frau Brandl hat zugestimmt, und Ihr Zugriff auf rechnung@firma.example ist eingerichtet. Bitte starten Sie Outlook neu und wählen Sie beim Antworten im Feld „Von“ die Rechnungsadresse. Der Zugriff endet nach vier Wochen. Freundliche Grüße, Ihr Service Desk', 'Hello Mr Haddad, Ms Brandl has agreed, and your access to rechnung@firma.example has been set up. Please restart Outlook and choose the invoice address in the "From" field when replying. Access ends after four weeks. Kind regards, your service desk'],
+    verify: ['Herr Haddad sieht das Postfach in Outlook, und seine Testmail kommt mit der Adresse rechnung@firma.example an.', 'Mr Haddad sees the mailbox in Outlook, and his test email arrives with the address rechnung@firma.example.'],
     terms: ['shared-mailbox', 'exchange-online', 'service-request', 'least-privilege', 'authorisation', 'outlook'],
   },
   {
