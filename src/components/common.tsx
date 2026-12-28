@@ -1,4 +1,5 @@
 import { Component, useEffect, useRef, type ReactNode } from 'react'
+import { LuLinkedin } from 'react-icons/lu'
 import type { Term } from '../types/content'
 import type { LearningState } from '../types/progress'
 import { T, Label, useT } from '../i18n'
@@ -24,6 +25,19 @@ export const Name = ({ t }: { t: Term }) => <Label v={label(t)} />
 export const TermChips = ({ list }: { list: readonly Term[] }) => (
   <div className="chips">{list.map(t => <a key={t.id} href={`#/lexikon/${t.id}`}><StateDot id={t.id} /><Name t={t} /></a>)}</div>
 )
+
+/** Developer signature. In the collapsed sidebar only the icon remains. */
+export function Signature() {
+  const t = useT()
+  return (
+    <p className="signature">
+      <span className="lbl"><T k="signedBy" /></span>
+      <a href="https://www.linkedin.com/in/faryadkashef/" target="_blank" rel="noopener noreferrer" aria-label={t('signedLink')} title={t('signedLink')}>
+        <span className="lbl">Faryad Kashef</span><LuLinkedin size={15} aria-hidden="true" />
+      </a>
+    </p>
+  )
+}
 
 export function Head({ k, children }: { k: UiKey; children?: ReactNode }) {
   const t = useT()

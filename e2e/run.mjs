@@ -425,6 +425,30 @@ await step('update: the new version is offered, installed and keeps the progress
   assert.equal(await v.getByText('Eine neue Version ist da.').count(), 0)
 }))
 
+await step('signature: sidebar, collapsed sidebar and settings, name only once in every language mode', async () => {
+  const c = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'de-DE' }), v = await c.newPage()
+  watch(v)
+  await v.goto(`${base}#/einstellungen`)
+  for (const [nth, texts] of [[0, ['Entwickelt und gestaltet von']], [1, ['Designed & developed by']], [2, ['Entwickelt und gestaltet von', 'Designed & developed by']]]) {
+    await v.locator('.seg.lang button').nth(nth).click()
+    assert.equal(await v.locator('.signature').count(), 2)
+    for (const box of await v.locator('.signature').all()) {
+      const text = await box.innerText(), a = box.locator('a')
+      for (const x of ['Entwickelt und gestaltet von', 'Designed & developed by']) assert.equal(text.includes(x), texts.includes(x), text)
+      assert.equal(text.split('Faryad Kashef').length, 2)
+      assert.deepEqual([await a.getAttribute('href'), await a.getAttribute('target'), await a.getAttribute('rel')], ['https://www.linkedin.com/in/faryadkashef/', '_blank', 'noopener noreferrer'])
+    }
+    await v.screenshot({ path: `${shots}/signatur-${nth}.png` })
+  }
+  await v.locator('.seg.lang button').nth(0).click()
+  await v.locator('.theme-btn').click(); await v.locator('.side .signature a').hover(); await v.waitForTimeout(250)
+  await v.screenshot({ path: `${shots}/signatur-dunkel.png` })
+  await v.locator('.fold').click()
+  assert.equal((await v.locator('.side .signature').innerText()).trim(), ''); assert.ok(await v.locator('.side .signature a svg').isVisible())
+  await v.screenshot({ path: `${shots}/signatur-schmal.png` })
+  await c.close()
+})
+
 for (const [name, width, height] of [['handy', 360, 740], ['tablet', 768, 1024]]) await step(`${name} (${width} px): no sideways scrolling, menu works`, async () => {
   const c = await browser.newContext({ viewport: { width, height }, locale: 'de-DE', hasTouch: true, reducedMotion: 'reduce', deviceScaleFactor: 2 }), m = await c.newPage()
   watch(m)

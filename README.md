@@ -53,3 +53,7 @@ Keine Konten, kein Tracking, keine externen Anfragen. Der Lernstand bleibt im Br
 [PROJECT_STATUS](PROJECT_STATUS.md) · [ROADMAP](ROADMAP.md) · [ARCHITECTURE](ARCHITECTURE.md) · [CONTENT_GUIDELINES](CONTENT_GUIDELINES.md) · [CONTENT_INVENTORY](CONTENT_INVENTORY.md) · [CHANGELOG](CHANGELOG.md)
 
 Produktnamen gehören ihren jeweiligen Inhabern. Firmen, Personen und Tickets in den Beispielen sind erfunden.
+
+---
+
+Entwickelt und gestaltet von [Faryad Kashef](https://www.linkedin.com/in/faryadkashef/) · *Designed & developed by [Faryad Kashef](https://www.linkedin.com/in/faryadkashef/)*

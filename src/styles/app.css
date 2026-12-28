@@ -37,9 +37,19 @@ main:focus { outline: none; }
 .side li a[aria-current] .t2 { color: var(--side-ink); }
 .side .fold { margin-top: auto; text-align: left; display: flex; align-items: center; gap: 11px; background: none; border: 0; color: var(--side-muted); padding: 8px 10px; font-size: .875rem; border-radius: var(--r-1); }
 .side .fold:hover { color: #fff; background: var(--side-hover); }
+.signature { font-size: .8125rem; line-height: 1.4; color: var(--muted); }
+.signature .lbl { display: block; } .signature a .lbl { display: inline; }
+.signature .t2 { display: block; margin: 0; font-size: inherit; }
+.signature a { display: inline-flex; align-items: center; gap: 7px; min-height: 26px; color: var(--ink); font-weight: 500; text-decoration: none; transition: color .15s; }
+.signature a svg { color: var(--muted); transition: color .15s; }
+.signature a:hover, .signature a:hover svg { color: var(--accent); }
+.side .signature { margin: 10px 0 0; padding: 12px 10px 2px; border-top: 1px solid rgb(255 255 255 / .1); color: var(--side-muted); }
+.side .signature a { color: var(--side-ink); } .side .signature a svg { color: var(--side-muted); }
+.side .signature a:hover { color: #fff; } .side .signature a:hover svg { color: #5EEAD4; }
 .side :focus-visible { outline-color: #5EEAD4; }
 .narrow .side .lbl, .narrow .side h2, .narrow .side .count { display: none; }
 .narrow .side li a, .narrow .side .fold { justify-content: center; }
+.narrow .side .signature { padding-inline: 0; } .narrow .side .signature a { display: flex; justify-content: center; min-height: 34px; }
 .narrow .brand { padding-inline: 6px; }
 
 .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 10px; height: 60px; padding: 0 32px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
@@ -372,7 +382,7 @@ dialog::backdrop { background: rgb(15 23 42 / .5); }
   .shell, .shell.narrow { grid-template-columns: minmax(0, 1fr); --side: 280px; }
   .side { position: fixed; z-index: 40; width: 280px; max-width: 86vw; transform: translateX(-102%); visibility: hidden; transition: transform .18s, visibility .18s; }
   .side.open { transform: none; visibility: visible; }
-  .side .fold { display: none; }
+  .side .fold { display: none; } .side .signature { margin-top: auto; } .side nav { margin-bottom: 18px; } .side .signature a { min-height: 40px; }
   .side li a { min-height: 44px; }
   .scrim.open { display: block; position: fixed; inset: 0; z-index: 35; background: rgb(15 23 42 / .5); border: 0; }
   .icon-btn.menu-btn { display: inline-grid; }

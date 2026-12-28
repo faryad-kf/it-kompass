@@ -4,7 +4,7 @@ import { phrases, questions, scenarios, terms } from '../content'
 import { T, useT } from '../i18n'
 import type { UiKey } from '../i18n/ui'
 import type { Lang, ProgressData, Theme } from '../types/progress'
-import { Confirm, Head } from '../components/common'
+import { Confirm, Head, Signature } from '../components/common'
 import { replaceProgress, resetProgress, toData, updateSettings, useProgress } from '../storage/store'
 import { parseFile, toFile, type ImportError } from '../storage/schema'
 import { saveFile } from '../services/download'
@@ -45,7 +45,7 @@ export default function Settings() {
           </div>
         </section>
         <section className="set"><h2><T k="reset" /></h2><div className="stack" style={{ justifyItems: 'start' }}><p className="muted"><T k="resetText" /></p><button className="btn" style={{ color: 'var(--bad)' }} onClick={() => setReset(true)}><T k="reset" /></button></div></section>
-        <section className="set"><h2><T k="about" /></h2><p className="muted" style={{ maxWidth: '68ch' }}><T k="aboutText" v={{ v: __APP_VERSION__, n: terms.length, q: questions.length, p: phrases.length, c: scenarios.length }} /></p></section>
+        <section className="set"><h2><T k="about" /></h2><div className="stack" style={{ gap: 14 }}><p className="muted" style={{ maxWidth: '68ch' }}><T k="aboutText" v={{ v: __APP_VERSION__, n: terms.length, q: questions.length, p: phrases.length, c: scenarios.length }} /></p><Signature /></div></section>
       </div>
       {pending && <Confirm text={t('importConfirm', { n: pending.terms.length, m: pending.cards.length })} yes="replace" onYes={() => replaceProgress(pending).then(() => setMsg('importOk'), () => setMsg('saveFailed'))} onClose={() => setPending(null)} />}
       {reset && <Confirm text={t('resetConfirm')} yes="resetYes" danger onYes={() => resetProgress()} onClose={() => setReset(false)} />}

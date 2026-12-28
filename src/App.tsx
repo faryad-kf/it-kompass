@@ -5,7 +5,7 @@ import type { UiKey } from './i18n/ui'
 import type { Lang } from './types/progress'
 import { useRoute } from './router'
 import { updateSettings, useProgress } from './storage/store'
-import { ErrorBoundary } from './components/common'
+import { ErrorBoundary, Signature } from './components/common'
 import { Search } from './components/Search'
 import { useToday } from './services/today'
 import Dashboard from './pages/Dashboard'
@@ -90,6 +90,7 @@ export function App({ update }: { update: (() => void) | null }) {
           ))}</ul></div>)}
         </nav>
         <button className="fold" onClick={() => setNarrow(!narrow)} aria-label={t(narrow ? 'expand' : 'collapse')}>{narrow ? <LuPanelLeftOpen size={18} /> : <LuPanelLeftClose size={18} />}<span className="lbl"><T k="collapse" /></span></button>
+        <Signature />
       </aside>
       <div>
         <div className="top">
