@@ -1,0 +1,54 @@
+/* Design tokens. Every colour, size and radius in the app comes from here. */
+@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url('../fonts/inter-regular.woff') format('woff'); }
+@font-face { font-family: Inter; font-weight: 500; font-display: swap; src: url('../fonts/inter-medium.woff') format('woff'); }
+@font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url('../fonts/inter-semibold.woff') format('woff'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400; font-display: swap; src: url('../fonts/jetbrains-mono-regular.woff') format('woff'); }
+
+:root {
+  color-scheme: light;
+  --navy: #0F172A;
+  --navy-2: #1E293B;
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --sunken: #F1F5F9;
+  --ink: #0F172A;
+  --ink-2: #334155;
+  --muted: #5B6B82;
+  --line: #E2E8F0;
+  --line-2: #CBD5E1;
+  --accent: #0F766E;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E3F3F1;
+  --accent-line: #8CC9C2;
+  --ok: #15803D; --ok-soft: #E9F6EE;
+  --warn: #A85A05; --warn-soft: #FDF3E0; --warn-fill: #F0A93B;
+  --bad: #B42318; --bad-soft: #FDECEA;
+  --info: #1D4ED8;
+  --side-ink: #CBD5E1; --side-muted: #94A3B8; --side-active: #FFFFFF; --side-hover: rgb(255 255 255 / .06);
+  --font: Inter, 'Segoe UI', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --r-1: 4px; --r-2: 8px;
+  --side: 248px;
+  --measure: 68ch;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --navy: #0A101D;
+  --navy-2: #1A2540;
+  --bg: #0E1626;
+  --surface: #151F33;
+  --sunken: #0B1220;
+  --ink: #EDF2F8;
+  --ink-2: #CBD5E1;
+  --muted: #94A3B8;
+  --line: #25324A;
+  --line-2: #3A4A66;
+  --accent: #35BDAF;
+  --accent-ink: #06201D;
+  --accent-soft: #12343A;
+  --accent-line: #27716C;
+  --ok: #5FCB8B; --ok-soft: #12312A;
+  --warn: #F2B95B; --warn-soft: #352A18; --warn-fill: #D9942B;
+  --bad: #F58C82; --bad-soft: #3A1E24;
+  --info: #8AB4F8;
+}

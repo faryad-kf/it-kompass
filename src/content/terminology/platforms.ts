@@ -1,0 +1,53 @@
+import type { Term } from '../../types/content'
+import { links as L } from '../resources'
+const reviewed = '2026-12-28'
+
+export const platforms: Term[] = [
+  {
+    id: 'servicenow', name: 'ServiceNow', aliases: ['SNOW', 'ServiceNow ITSM'], wording: ['Plattform für Service-Management', 'Service management platform'],
+    category: 'platforms', level: 'beginner', priority: 1, vendor: 'ServiceNow', status: 'current',
+    definition: ['Cloud-Plattform, mit der vor allem große Unternehmen Tickets, Anfragen und Änderungen verwalten', 'Cloud platform with which mainly large companies manage tickets, requests and changes'],
+    explanation: ['Alle Vorgänge liegen in einem System und sind miteinander verknüpft. Typische Nummern beginnen mit INC (Störung), REQ und RITM (Anfrage und einzelne Position), SCTASK (Aufgabe zu einer Anfrage), CHG (Änderung) und PRB (Problem). Unternehmen passen Felder und Abläufe stark an, deshalb sieht es überall etwas anders aus.', 'All records are in one system and linked to each other. Typical numbers begin with INC (incident), REQ and RITM (request and single item), SCTASK (task for a request), CHG (change) and PRB (problem). Companies customise fields and workflows heavily, so it looks slightly different everywhere.'],
+    uses: [['Störungen und Anfragen bearbeiten', 'Handling incidents and requests'], ['Genehmigungen automatisch einholen', 'Obtaining approvals automatically'], ['Geräte und Systeme in einer CMDB verwalten', 'Managing devices and systems in a CMDB']],
+    who: ['Service Desk, Administratoren, Service Manager und Benutzer über ein Portal.', 'Service desk, administrators, service managers and users through a portal.'],
+    why: ['In großen Unternehmen und bei IT-Dienstleistern ist es eines der am häufigsten genannten Ticketsysteme.', 'In large companies and at IT service providers it is one of the most frequently mentioned ticketing systems.'],
+    encounter: ['Als Hauptarbeitsplatz: Warteschlange öffnen, Ticket übernehmen, Notizen schreiben, lösen.', 'As your main workplace: open the queue, take a ticket, write notes, resolve it.'],
+    example: ['Sie öffnen INC0010246, lesen die Beschreibung, schreiben eine Work Note für das Team und einen Kommentar an die Benutzerin.', 'You open INC0010246, read the description, write a work note for the team and a comment to the user.'],
+    spoken: ['Schau bitte in ServiceNow, ob das RITM schon genehmigt ist.', 'Please check in ServiceNow whether the RITM has been approved yet.'],
+    jobAd: ['Erfahrung mit ITSM-Tools, idealerweise ServiceNow.', 'Experience with ITSM tools, ideally ServiceNow.'],
+    interview: { question: ['Haben Sie schon mit ServiceNow gearbeitet?', 'Have you worked with ServiceNow before?'], answer: ['Beruflich noch nicht. Ich kenne aber den Aufbau: Störungen als INC, Anfragen als REQ und RITM, Änderungen als CHG. Die Begriffe und Abläufe aus ITIL sind mir vertraut, deshalb kann ich mich schnell einarbeiten.', 'Not professionally yet. But I know the structure: incidents as INC, requests as REQ and RITM, changes as CHG. I am familiar with the ITIL terms and procedures, so I can get up to speed quickly.'] },
+    misconception: ['Work Notes sieht nur das Team, „Additional comments“ sieht auch der Benutzer. Eine Verwechslung kann unangenehm werden.', 'Work notes are visible only to the team, "additional comments" also to the user. Mixing them up can be embarrassing.'],
+    related: ['jira-service-management', 'incident', 'service-request', 'change-request', 'ticket'], prerequisites: ['ticket'], resources: [L.servicenow], reviewed,
+  },
+  {
+    id: 'jira-service-management', name: 'Jira Service Management', full: 'Jira Service Management', aliases: ['JSM', 'Jira Service Desk', 'Jira'], wording: ['Ticketsystem von Atlassian', 'Ticketing system by Atlassian'],
+    category: 'platforms', level: 'beginner', priority: 2, vendor: 'Atlassian', status: 'renamed',
+    statusNote: ['Früher „Jira Service Desk“. In älteren Anleitungen steht noch der alte Name.', 'Formerly "Jira Service Desk". Older instructions still use the old name.'],
+    definition: ['Ticketsystem von Atlassian für Support- und Service-Teams mit Portal, Warteschlangen und Zeitvorgaben', 'Ticketing system by Atlassian for support and service teams with portal, queues and time targets'],
+    explanation: ['Jira selbst ist ein Werkzeug, mit dem Teams Aufgaben und Projekte planen. Jira Service Management ergänzt alles, was ein Service Desk braucht: ein Portal für Benutzer, Warteschlangen, Genehmigungen und SLA-Zeiten. Beide Produkte arbeiten gut zusammen, deshalb nutzen es gern Firmen mit eigener Softwareentwicklung.', 'Jira itself is a tool with which teams plan tasks and projects. Jira Service Management adds everything a service desk needs: a portal for users, queues, approvals and SLA times. Both products work well together, so companies with their own software development like to use it.'],
+    uses: [['Anfragen über ein Portal annehmen', 'Receiving requests through a portal'], ['Tickets in Warteschlangen sortieren', 'Sorting tickets into queues'], ['Vorgänge mit Entwicklungsaufgaben verknüpfen', 'Linking cases to development tasks']],
+    who: ['Support-Teams, oft in kleineren und mittleren Unternehmen oder Softwarefirmen.', 'Support teams, often in small and medium-sized companies or software firms.'],
+    why: ['Eine verbreitete Alternative zu ServiceNow, oft mit weniger Aufwand eingeführt.', 'A common alternative to ServiceNow, often introduced with less effort.'],
+    encounter: ['Vorgänge heißen hier zum Beispiel „HELP-1042“: Kürzel des Bereichs und laufende Nummer.', 'Cases here are called, for example, "HELP-1042": abbreviation of the area and a running number.'],
+    example: ['Ein Fehler in der firmeneigenen App wird als HELP-1042 gemeldet und mit der Aufgabe APP-311 des Entwicklungsteams verknüpft.', 'A bug in the company app is reported as HELP-1042 and linked to task APP-311 of the development team.'],
+    spoken: ['Leg dafür bitte ein Jira-Ticket an und verlinke den Confluence-Artikel.', 'Please create a Jira ticket for this and link the Confluence article.'],
+    jobAd: ['Sicherer Umgang mit Jira und Confluence.', 'Confident use of Jira and Confluence.'],
+    interview: { question: ['Was ist der Unterschied zwischen Jira und Jira Service Management?', 'What is the difference between Jira and Jira Service Management?'], answer: ['Mit Jira planen Teams Aufgaben und Projekte. Jira Service Management ist für Support-Teams gedacht und bietet zusätzlich ein Kundenportal, Warteschlangen und SLAs. Beide kommen von Atlassian und lassen sich verknüpfen.', 'Teams use Jira to plan tasks and projects. Jira Service Management is designed for support teams and also offers a customer portal, queues and SLAs. Both come from Atlassian and can be linked.'] },
+    related: ['servicenow', 'confluence', 'ticket', 'sla'], prerequisites: ['ticket'], resources: [L.jsm, L.jsmDocs], reviewed,
+  },
+  {
+    id: 'confluence', name: 'Confluence', aliases: ['Atlassian Confluence', 'Firmenwiki'], wording: ['Internes Wiki', 'Internal wiki'],
+    category: 'platforms', level: 'beginner', priority: 2, vendor: 'Atlassian', status: 'current',
+    definition: ['Wiki-Software von Atlassian, in der Teams Dokumentation, Anleitungen und Protokolle gemeinsam schreiben', 'Wiki software by Atlassian in which teams jointly write documentation, instructions and minutes'],
+    explanation: ['Inhalte sind in Bereiche (Spaces) und Seiten gegliedert. Alle Berechtigten können Seiten lesen, bearbeiten und kommentieren; ältere Versionen bleiben erhalten. IT-Teams nutzen es häufig als Wissensdatenbank.', 'Content is organised in spaces and pages. Everyone with permission can read, edit and comment on pages; older versions are kept. IT teams often use it as a knowledge base.'],
+    uses: [['Anleitungen und Betriebshandbücher schreiben', 'Writing instructions and operations manuals'], ['Besprechungen dokumentieren', 'Documenting meetings'], ['Wissen im Team teilen', 'Sharing knowledge in the team']],
+    who: ['Ganze Unternehmen, besonders IT- und Projektteams.', 'Entire companies, especially IT and project teams.'],
+    why: ['Dokumentation liegt an einem Ort statt in vielen einzelnen Dateien.', 'Documentation is in one place instead of many separate files.'],
+    encounter: ['Bei der Einarbeitung und beim Suchen nach internen Anleitungen.', 'During onboarding and when searching for internal instructions.'],
+    example: ['Sie suchen, wie ein VPN-Zugang eingerichtet wird, und finden im Bereich „IT-Support“ eine Schritt-für-Schritt-Seite.', 'You are looking for how to set up VPN access and find a step-by-step page in the "IT Support" space.'],
+    spoken: ['Die Anleitung steht in Confluence, ist aber von 2023. Kannst du sie aktualisieren?', 'The instructions are in Confluence but date from 2023. Can you update them?'],
+    jobAd: ['Erstellung und Pflege technischer Dokumentation in Confluence.', 'Creating and maintaining technical documentation in Confluence.'],
+    interview: { question: ['Was ist der Unterschied zwischen Jira und Confluence?', 'What is the difference between Jira and Confluence?'], answer: ['In Jira werden Aufgaben und Tickets verwaltet, in Confluence wird Wissen dokumentiert. Ein Ticket hat einen Status und wird abgeschlossen, eine Confluence-Seite bleibt bestehen und wird aktualisiert.', 'Jira manages tasks and tickets, Confluence documents knowledge. A ticket has a status and is closed, a Confluence page remains and is updated.'] },
+    related: ['knowledge-base', 'jira-service-management', 'sharepoint-online'], reviewed,
+  },
+]

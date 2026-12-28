@@ -1,0 +1,32 @@
+{
+  "name": "it-kompass",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Interaktive Lernplattform für den Einstieg in den IT-Support (Deutsch und Englisch)",
+  "scripts": {
+    "dev": "node scripts/build.mjs --serve",
+    "build": "node scripts/run.mjs scripts/validate-content.ts && node scripts/build.mjs",
+    "build:single": "node scripts/build.mjs --single",
+    "validate": "node scripts/run.mjs scripts/validate-content.ts",
+    "inventory": "node scripts/run.mjs scripts/inventory.ts",
+    "links": "node scripts/run.mjs scripts/check-links.ts",
+    "test": "node scripts/test.mjs",
+    "test:e2e": "node e2e/run.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-icons": "5.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.63.0",
+    "typescript": "6.0.3"
+  }
+}

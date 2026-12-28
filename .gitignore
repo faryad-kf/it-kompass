@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-single/
+.tmp/
+*.log
+.DS_Store
+.env*
+# learners' progress exports never belong in the repository
+it-kompass-fortschritt*.json
+e2e/screenshots/
