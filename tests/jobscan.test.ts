@@ -17,7 +17,7 @@ test('everyday words are no terms', () => {
 })
 test('knows what is only preferred', () => {
   const r = scan('Anforderungen:\n- Kenntnisse in Windows Server\n- Ansible wünschenswert\n\nVon Vorteil:\n- Docker\n- PowerShell\n\nWir bieten:\n- Gleitzeit')
-  const opt = Object.fromEntries(r.hits.map(h => [h.term.id, h.optional]))
+  const opt = Object.fromEntries(r.hits.map(h => [h.term.id, h.need === 'optional']))
   assert.equal(opt['windows-server'], false); assert.equal(opt.ansible, true); assert.equal(opt.docker, true); assert.equal(opt.powershell, true); assert.equal(opt.flexitime, false)
 })
 test('keeps the text complete and lists unknown names', () => {

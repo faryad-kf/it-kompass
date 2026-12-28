@@ -3,9 +3,10 @@
  * the text is neither stored nor sent anywhere.
  */
 import type { CategoryId, Term } from '../types/content'
+import { classify, type Need } from './requirements'
 
 export type Kind = 'product' | 'concept' | 'method' | 'job'
-export interface Hit { term: Term; count: number; /** mentioned only as "nice to have" */ optional: boolean }
+export interface Hit { term: Term; count: number; /** undefined: the advertisement does not say it clearly */ need?: Need }
 export interface Scan {
   hits: Hit[]
   /** The advertisement cut into plain text and recognised terms */
@@ -37,7 +38,6 @@ const EXTRA: Record<string, string[]> = {
 }
 /** Names that are ordinary words in an advertisement */
 const IGNORE = new Set(['Problem', 'Problems', 'Kunde', 'Host', 'Hosts', 'Token', 'Alarm', 'Prompt', 'Rolle', 'Rollen', 'Forest', 'Gruppe', 'Dienst', 'Dienste', 'Ping', 'Metrik', 'Port', 'Ports', 'Priorität', 'Priority', 'Freigabe', 'IP', 'Lease', 'Image', 'Images', 'Change', 'Alert', 'Restore', 'CI'])
-const OPTIONAL = /von vorteil|w(ü|ue)nschenswert|idealerweise|nice.to.have|ein plus|a plus|kein muss|not a must|desirable|ideally|an advantage|vorteilhaft|gerne auch|optional/i
 /** Abbreviations every advertisement contains and nobody has to learn */
 const COMMON = new Set('IT EDV PC DE EN AT CH EU UG AG KG SE GMBH MBH OG CO MA TOP VZ TZ HTL FH TU BA MSC BSC UND ODER WIR DU SIE CV HR USB TV WC OK ID NR TEL FAQ ÖPNV PLZ OÖ NÖ WG UVM ETC'.split(' '))
 
@@ -77,22 +77,15 @@ export function buildScanner(terms: readonly Term[]) {
       if (last && f.at < last.end) { if (f.end - f.at > last.end - last.at) kept[kept.length - 1] = f } else kept.push(f)
     }
 
-    // "Von Vorteil:" as a heading applies to the list below it, a remark only to its own line
-    const spans: { from: number; to: number; optional: boolean }[] = []
-    let from = 0, section = false
-    for (const line of text.split('\n')) {
-      const plain = line.trim(), heading = plain.endsWith(':') && plain.length < 60
-      if (heading) section = OPTIONAL.test(plain)
-      else if (!plain) section = false
-      spans.push({ from, to: from + line.length, optional: section || OPTIONAL.test(plain) })
-      from += line.length + 1
-    }
+    // Contract terms and wordings such as "von Vorteil" itself are no requirements.
+    const skills = kept.filter(k => byId.get(k.id)!.category !== 'jobs')
+    const needs = new Map(classify(text, skills).map((n, i) => [skills[i], n]))
     const hits = new Map<string, Hit>()
     for (const k of kept) {
-      // "von Vorteil" itself and contract terms are not requirements
-      const optional = byId.get(k.id)!.category !== 'jobs' && (spans.find(s => k.at >= s.from && k.at <= s.to)?.optional ?? false)
-      const h = hits.get(k.id)
-      if (h) { h.count++; h.optional &&= optional } else hits.set(k.id, { term: byId.get(k.id)!, count: 1, optional })
+      const need = needs.get(k), h = hits.get(k.id)
+      if (!h) hits.set(k.id, { term: byId.get(k.id)!, count: 1, need })
+      // Named several times: mandatory once is enough, preferred only if it is so everywhere.
+      else { h.count++; h.need = h.need === 'required' || need === 'required' ? 'required' : h.need === need ? need : undefined }
     }
 
     const pieces: Scan['pieces'] = []
@@ -101,6 +94,6 @@ export function buildScanner(terms: readonly Term[]) {
     if (at < text.length) pieces.push(text.slice(at))
     const rest = pieces.filter((p): p is string => typeof p === 'string').join('\u0001')
     const unknown = [...new Set([...rest.matchAll(/(?<![\p{L}\p{N}/])(?:\p{Lu}[\p{Lu}\p{N}]{1,6}|\p{Lu}\p{Ll}+\p{Lu}[\p{L}\p{N}]*)(?![\p{L}\p{N}/])/gu)].map(m => m[0]))].filter(x => !COMMON.has(x.toUpperCase()) && /\p{L}/u.test(x)).slice(0, 20)
-    return { hits: [...hits.values()].sort((a, b) => Number(a.optional) - Number(b.optional) || a.term.priority - b.term.priority || b.count - a.count), pieces, unknown }
+    return { hits: [...hits.values()].sort((a, b) => Number(a.need === 'optional') - Number(b.need === 'optional') || a.term.priority - b.term.priority || b.count - a.count), pieces, unknown }
   }
 }

@@ -6,7 +6,7 @@ Static single-page app: React 19, TypeScript, esbuild. No server, no accounts, n
 src/
   content/      learning content only, no logic (terminology, quizzes, phrases, paths, cases, prompts, ads, links)
   types/        content.ts (content model), progress.ts (stored records)
-  services/     pure logic: fsrs, progress, quiz, search, linkify, jobscan, validate, today
+  services/     pure logic: fsrs, progress, quiz, search, linkify, jobscan, requirements (mandatory or preferred), validate, today
   labs/         simulations: engine.ts (types), one data file and one view each, LabPage.tsx (exercises)
   storage/      schema.ts (version, migration, import/export), db.ts (IndexedDB), store.ts (state + actions)
   i18n/         ui.ts (all interface texts), index.tsx (language helpers)

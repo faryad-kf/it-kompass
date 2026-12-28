@@ -41,7 +41,7 @@ export default function Ads() {
   )
 }
 
-const Chip = ({ h }: { h: Hit }) => <a href={`#/lexikon/${h.term.id}`}><StateDot id={h.term.id} /><Name t={h.term} />{h.optional && <span className="small muted">(<T k="adOptional" />)</span>}</a>
+const Chip = ({ h }: { h: Hit }) => <a href={`#/lexikon/${h.term.id}`}><StateDot id={h.term.id} /><Name t={h.term} />{h.need === 'optional' && <span className="small muted">(<T k="adOptional" />)</span>}</a>
 
 function Result({ hits, unknown }: { hits: Hit[]; unknown: string[] }) {
   const s = useProgress(), t = useT(), now = Date.now()
@@ -70,7 +70,7 @@ function Result({ hits, unknown }: { hits: Hit[]; unknown: string[] }) {
           return part.length > 0 && <div key={kind}><p className="small muted" style={{ marginBottom: 6 }}><T k={label} /></p><div className="chips">{part.map(h => <Chip key={h.term.id} h={h} />)}</div></div>
         })}</div></div>
       })}</div>
-      {hits.some(h => h.optional) && <p className="small muted"><T k="adOptionalHint" /></p>}
+      {hits.some(h => h.need === 'optional') && <p className="small muted"><T k="adOptionalHint" /></p>}
       {missing.length > 0 ? <section className="box stack"><p><T k="adLearnText" /></p>
         <form className="row" style={{ alignItems: 'end' }} onSubmit={e => { e.preventDefault(); const c = createCollection(name.trim() || today, ordered(missing)); go(`/lernpfade/collection:${c.id}`) }}>
           <label className="field" style={{ flex: '1 1 240px', maxWidth: 360 }}><T k="collectionName" /><input id="collection-name" type="text" value={name} maxLength={80} onChange={e => setName(e.target.value)} /></label>

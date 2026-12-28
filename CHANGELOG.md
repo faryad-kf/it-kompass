@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2026-12-28)
+
+- Fixed: the job ad check marked every technology of a paragraph as preferred as soon as one of them was. Mandatory and preferred qualifications are now assigned per sentence and clause, in German and English. Unclear wording gets no label
+
 ## 1.0.0 (2026-12-28)
 
 New
