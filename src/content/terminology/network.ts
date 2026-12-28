@@ -4,7 +4,7 @@ const reviewed = '2026-12-28'
 
 export const network: Term[] = [
   {
-    id: 'ip-address', name: 'IP-Adresse', nameEn: 'IP address', full: 'Internet Protocol Address', aliases: ['IP', 'IPv4', 'IPv6', 'IP Address', 'IP-Adressen'], wording: ['IP-Adresse', 'IP address'],
+    id: 'ip-address', name: 'IP-Adresse', nameEn: 'IP address', full: 'Internet Protocol Address', aliases: ['IP', 'IPv4', 'IP Address', 'IP-Adressen'], wording: ['IP-Adresse', 'IP address'],
     category: 'network', level: 'beginner', priority: 1,
     definition: ['Nummer, mit der ein Gerät in einem Netzwerk gefunden und angesprochen wird', 'Number with which a device is found and addressed in a network'],
     explanation: ['Wie eine Postanschrift sorgt sie dafür, dass Daten am richtigen Ort ankommen. IPv4 sieht so aus: 192.168.10.25. IPv6 ist länger und bietet viel mehr Adressen. Private Adressen (zum Beispiel 10.x.x.x oder 192.168.x.x) gelten nur im eigenen Netz.', 'Like a postal address it makes sure that data arrives at the right place. IPv4 looks like this: 192.168.10.25. IPv6 is longer and offers many more addresses. Private addresses (for example 10.x.x.x or 192.168.x.x) are only valid in your own network.'],
@@ -54,7 +54,7 @@ export const network: Term[] = [
   {
     id: 'dns', name: 'DNS', full: 'Domain Name System', aliases: ['DNS-Server', 'Namensauflösung', 'Name Resolution'], wording: ['Namensauflösung', 'Name resolution'],
     category: 'network', level: 'beginner', priority: 1,
-    definition: ['Dienst, der Namen wie intranet.firma.at in IP-Adressen übersetzt', 'Service that translates names such as intranet.company.com into IP addresses'],
+    definition: ['Dienst, der Namen wie intranet.firma.example in IP-Adressen übersetzt', 'Service that translates names such as intranet.firma.example into IP addresses'],
     explanation: ['Menschen merken sich Namen, Computer brauchen Nummern. DNS ist das Telefonbuch dazwischen. In Firmen gibt es eigene DNS-Server für interne Namen; auch die Anmeldung am Active Directory hängt davon ab. Ergebnisse werden eine Zeit lang gespeichert (Cache), deshalb wirken Änderungen nicht immer sofort.', 'People remember names, computers need numbers. DNS is the phone book in between. Companies have their own DNS servers for internal names; signing in to Active Directory depends on it too. Results are stored for a while (cache), so changes do not always take effect immediately.'],
     uses: [['Webseiten und Server über Namen erreichen', 'Reaching websites and servers by name'], ['Domänencontroller finden', 'Finding domain controllers'], ['E-Mails an den richtigen Server leiten', 'Directing emails to the right server']],
     who: ['Alle Geräte; Netzwerk- und Serveradministratoren verwalten die Einträge.', 'All devices; network and server administrators manage the records.'],
@@ -65,8 +65,8 @@ export const network: Term[] = [
     spoken: ['Es ist fast immer DNS. Mach mal ein nslookup.', 'It is almost always DNS. Run an nslookup.'],
     jobAd: ['Kenntnisse der gängigen Netzwerkdienste wie DNS und DHCP.', 'Knowledge of common network services such as DNS and DHCP.'],
     interview: { question: ['Was ist der Unterschied zwischen DNS und DHCP?', 'What is the difference between DNS and DHCP?'], answer: ['DNS übersetzt Namen in IP-Adressen. DHCP verteilt IP-Adressen automatisch an Geräte. Ein Gerät bekommt also zuerst per DHCP seine Adresse und nutzt danach DNS, um Server über Namen zu finden.', 'DNS translates names into IP addresses. DHCP automatically assigns IP addresses to devices. So a device first gets its address by DHCP and then uses DNS to find servers by name.'] },
-    commands: [{ code: 'nslookup intranet.firma.at', note: ['Fragt den DNS-Server nach einem Namen. Ändert nichts.', 'Asks the DNS server for a name. Changes nothing.'] }, { code: 'ipconfig /flushdns', note: ['Leert den lokalen DNS-Cache. Ungefährlich, die Einträge werden neu abgefragt.', 'Clears the local DNS cache. Harmless; the entries are queried again.'] }],
-    related: ['dhcp', 'ip-address', 'domain-controller', 'exchange-online'], prerequisites: ['ip-address'], reviewed,
+    commands: [{ code: 'nslookup intranet.firma.example', note: ['Fragt den DNS-Server nach einem Namen. Ändert nichts.', 'Asks the DNS server for a name. Changes nothing.'] }, { code: 'ipconfig /flushdns', note: ['Leert den lokalen DNS-Cache. Ungefährlich, die Einträge werden neu abgefragt.', 'Clears the local DNS cache. Harmless; the entries are queried again.'] }],
+    related: ['dhcp', 'ip-address', 'domain-controller', 'exchange-online'], prerequisites: ['ip-address'], resources: [{ label: 'Cloudflare Learning: What is DNS?', url: 'https://www.cloudflare.com/learning/dns/what-is-dns/', lang: 'en' }], reviewed,
   },
   {
     id: 'dhcp', name: 'DHCP', full: 'Dynamic Host Configuration Protocol', aliases: ['DHCP-Server', 'DHCP-Lease', 'Lease'], wording: ['Automatische Adressvergabe', 'Automatic address assignment'],
@@ -97,12 +97,12 @@ export const network: Term[] = [
     ticket: { title: ['VPN verbindet nicht', 'VPN does not connect'], text: ['Fehler nach Eingabe des Kennworts, keine MFA-Anfrage auf dem Smartphone. Internet funktioniert. Kennwort gestern geändert.', 'Error after entering the password, no MFA prompt on the smartphone. Internet works. Password changed yesterday.'] },
     spoken: ['Trenn bitte einmal das VPN und verbinde dich neu.', 'Please disconnect the VPN once and reconnect.'],
     jobAd: ['Unterstützung der Mitarbeiter bei mobilem Arbeiten und VPN-Zugängen.', 'Supporting employees with mobile working and VPN access.'],
-    interview: { question: ['Ein Mitarbeiter im Homeoffice kann keine VPN-Verbindung aufbauen. Was fragen Sie?', 'An employee at home cannot establish a VPN connection. What do you ask?'], answer: ['Funktioniert das Internet allgemein? Seit wann besteht das Problem, und gibt es eine Fehlermeldung? Wurde das Kennwort kürzlich geändert, und kommt die MFA-Anfrage an? Danach teste ich mit einem anderen Netz, zum Beispiel über den Smartphone-Hotspot.', 'Does the internet work in general? Since when has the problem existed, and is there an error message? Was the password changed recently, and does the MFA prompt arrive? Then I test with another network, for example the smartphone hotspot.'] },
+    interview: { question: ['Ein Mitarbeiter im Homeoffice kann keine VPN-Verbindung aufbauen. Was fragen Sie?', 'An employee at home cannot establish a VPN connection. What do you ask?'], answer: ['Funktioniert das Internet allgemein? Seit wann besteht das Problem, und gibt es eine Fehlermeldung? Wurde das Kennwort kürzlich geändert, und kommt die MFA-Anfrage an? Danach teste ich mit einem anderen Netz, zum Beispiel über den Smartphone-Hotspot.', 'Does the internet work in general? When did the problem start, and is there an error message? Was the password changed recently, and does the MFA prompt arrive? Then I test with another network, for example the smartphone hotspot.'] },
     misconception: ['Ein VPN schützt die Verbindung, aber nicht vor Phishing oder Schadsoftware auf dem Gerät.', 'A VPN protects the connection but not against phishing or malware on the device.'],
     related: ['firewall', 'mfa', 'mapped-drive', 'remote-desktop'], resources: [L.networking], reviewed,
   },
   {
-    id: 'vlan', name: 'VLAN', full: 'Virtual Local Area Network', aliases: ['VLANs', 'LAN'], wording: ['Virtuelles lokales Netzwerk', 'Virtual local area network'],
+    id: 'vlan', name: 'VLAN', full: 'Virtual Local Area Network', aliases: ['VLANs'], wording: ['Virtuelles lokales Netzwerk', 'Virtual local area network'],
     category: 'network', level: 'intermediate', priority: 3,
     definition: ['Getrenntes logisches Netz auf denselben Switches und Kabeln', 'Separate logical network on the same switches and cables'],
     explanation: ['Mit VLANs trennt man zum Beispiel Büro-PCs, Telefone, Drucker und Gäste, obwohl alle an denselben Geräten hängen. Jedes hat eine Nummer. Der Verkehr zwischen ihnen läuft über Router oder Firewall und lässt sich dort kontrollieren.', 'VLANs separate, for example, office PCs, phones, printers and guests, although all are connected to the same equipment. Each has a number. Traffic between them runs through a router or firewall and can be controlled there.'],
@@ -156,8 +156,8 @@ export const network: Term[] = [
     who: ['Netzwerk- und Sicherheitsteams.', 'Network and security teams.'],
     why: ['Sie ist eine der wichtigsten Schutzschichten im Unternehmen.', 'It is one of the most important layers of protection in a company.'],
     encounter: ['Wenn eine neue Anwendung keine Verbindung bekommt, obwohl der Server läuft.', 'When a new application cannot connect although the server is running.'],
-    example: ['Eine Software braucht Port 8443 zu einem externen Anbieter. Der Support sammelt Quelle, Ziel, Port und Begründung und beantragt eine Freischaltung.', 'Some software needs port 8443 to an external provider. Support collects source, destination, port and reason and requests the opening.'],
-    spoken: ['Dafür brauchen wir eine Firewall-Freischaltung. Hast du Ziel-IP und Port?', 'We need a firewall opening for that. Do you have the destination IP and port?'],
+    example: ['Eine Software braucht Port 8443 zu einem externen Anbieter. Der Support sammelt Quelle, Ziel, Port und Begründung und beantragt eine Freischaltung.', 'Some software needs port 8443 to an external provider. Support collects source, destination, port and reason and asks for the port to be opened.'],
+    spoken: ['Dafür brauchen wir eine Firewall-Freischaltung. Hast du Ziel-IP und Port?', 'We need a firewall rule for that. Do you have the destination IP and port?'],
     jobAd: ['Kenntnisse im Bereich Netzwerksicherheit und Firewalls sind von Vorteil.', 'Knowledge of network security and firewalls is an advantage.'],
     interview: { question: ['Eine Anwendung funktioniert nicht. Darf man testweise die Firewall ausschalten?', 'An application does not work. May you switch off the firewall as a test?'], answer: ['Nein, nicht einfach so. Das würde den Schutz aufheben und verstößt meist gegen Richtlinien. Ich prüfe gezielt den Port, zum Beispiel mit Test-NetConnection, und beantrage beim Sicherheitsteam eine passende Regel.', 'No, not just like that. It would remove protection and usually violates policy. I test the specific port, for example with Test-NetConnection, and ask the security team for a suitable rule.'] },
     related: ['network-port', 'vpn', 'router', 'vlan'], prerequisites: ['network-port'], resources: [L.networking], reviewed,
@@ -177,6 +177,6 @@ export const network: Term[] = [
     interview: { question: ['Welche Netzwerkports kennen Sie?', 'Which network ports do you know?'], answer: ['443 für HTTPS, 80 für HTTP, 53 für DNS, 22 für SSH und 3389 für Remotedesktop. Mit Test-NetConnection kann ich unter Windows prüfen, ob ein Port auf einem Server antwortet.', '443 for HTTPS, 80 for HTTP, 53 for DNS, 22 for SSH and 3389 for Remote Desktop. With Test-NetConnection I can check in Windows whether a port on a server responds.'] },
     commands: [{ code: 'netstat -an', note: ['Listet offene Verbindungen und Ports am eigenen Rechner auf. Ändert nichts.', 'Lists open connections and ports on your own computer. Changes nothing.'] }],
     misconception: ['„Port“ kann auch den Anschluss an einem Switch meinen. Aus dem Zusammenhang wird klar, was gemeint ist.', '"Port" can also mean the physical connector on a switch. The context makes clear which is meant.'],
-    related: ['firewall', 'ip-address', 'remote-desktop'], prerequisites: ['ip-address'], reviewed,
+    related: ['firewall', 'ip-address', 'remote-desktop'], prerequisites: ['ip-address'], resources: [{ label: 'Cloudflare Learning: What is a computer port?', url: 'https://www.cloudflare.com/learning/network-layer/what-is-a-computer-port/', lang: 'en' }], reviewed,
   },
 ]

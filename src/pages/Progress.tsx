@@ -4,6 +4,7 @@ import { Bar, Head, STATES, StateBadge, TermChips } from '../components/common'
 import { learningState, useProgress } from '../storage/store'
 import { DAY, dayKey } from '../services/fsrs'
 import { isKnown, nextTerms, pathProgress, weakTerms } from '../services/progress'
+import { findPath } from '../services/today'
 
 export default function Progress() {
   const s = useProgress(), lang = useLang(), now = Date.now()
@@ -18,7 +19,7 @@ export default function Progress() {
     return { c, all, share: all ? ok / all : 0 }
   }).filter(x => x.all >= 5).sort((a, b) => b.share - a.share)
   const weak = weakTerms(s.terms.values(), s.cards.values()).map(id => termById.get(id)).filter(x => !!x).slice(0, 10)
-  const path = paths.find(p => p.id === s.settings.activePath)
+  const path = findPath(s, s.settings.activePath) ?? paths[0], upNext = nextTerms(path, terms, s.cards, 5)
   const row = (key: string, name: React.ReactNode, ids: string[]) => {
     const known = ids.filter(i => isKnown(st.get(i)!)).length, started = ids.filter(i => !['new', 'viewed'].includes(st.get(i)!)).length
     return <div key={key} className="meter"><span>{name}</span><Bar value={known} soft={started - known} max={ids.length} /><span className="num">{known} / {ids.length}</span></div>
@@ -36,7 +37,7 @@ export default function Progress() {
           <section><h2><T k="toRevise" /></h2><div style={{ marginTop: 10 }}>{weak.length ? <TermChips list={weak} /> : <p className="muted"><T k="qWeakNone" /></p>}</div></section>
           <section><h2><T k="strongest" /></h2><p style={{ marginTop: 6 }}>{rate.length >= 2 ? <><Label v={rate[0].c.name} /> <span className="muted num">{Math.round(rate[0].share * 100)} %</span></> : <span className="muted"><T k="notEnough" /></span>}</p></section>
           {rate.length >= 2 && <section><h2><T k="weakest" /></h2><p style={{ marginTop: 6 }}><Label v={rate.at(-1)!.c.name} /> <span className="muted num">{Math.round(rate.at(-1)!.share * 100)} %</span></p></section>}
-          <section><h2><T k="nextTopics" /></h2><div style={{ marginTop: 10 }}><TermChips list={nextTerms(path, terms, s.cards, 5)} /></div></section>
+          <section><h2><T k="nextTopics" /></h2><div style={{ marginTop: 10 }}>{upNext.length ? <TermChips list={upNext} /> : <p className="muted"><T k="pathDone" /> <a href="#/lernpfade"><T k="paths" /></a></p>}</div></section>
         </div>
       </div>
       <section className="section"><h2><T k="byCategory" /></h2><div className="rows">{categories.map(c => row(c.id, <Label v={c.name} />, termsIn(c.id).map(x => x.id)))}</div></section>

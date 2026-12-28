@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { DAY, dayKey, newCard, retrievability, review, startOfDay } from '../src/services/fsrs'
-import { cardId, facesOf, nextTerms, stateOf, weakTerms } from '../src/services/progress'
+import { cardId, collectionPath, facesOf, nextTerms, openTerms, pathProgress, recommendedPath, stateOf, weakTerms } from '../src/services/progress'
 import { buildQuiz, checkFill } from '../src/services/quiz'
 import { paths, questions, termById, terms } from '../src/content'
 import type { CardRecord } from '../src/types/progress'
@@ -45,8 +45,30 @@ test('learning states follow the reviews', () => {
 
 test('new terms follow the active path and skip started ones', () => {
   const started = new Map([[cardId('service-desk', 'def'), newCard(cardId('service-desk', 'def'), now)]])
-  assert.deepEqual(nextTerms(paths[0], terms, started, 2).map(t => t.id), ['ticket', 'incident'])
-  assert.equal(nextTerms(paths[0], terms, new Map(), 500).length, terms.length)
+  assert.deepEqual(nextTerms(path('first-support-job'), terms, started, 2).map(t => t.id), ['ticket', 'incident'])
+})
+
+const path = (id: string) => paths.find(p => p.id === id)!
+const allStarted = (ids: string[]) => new Map(ids.map(id => [cardId(id, 'def'), newCard(cardId(id, 'def'), now)]))
+
+test('a finished path gives no terms from elsewhere and names the next path', () => {
+  const p = path('express'), ids = p.stages.flatMap(s => s.terms), cards = allStarted(ids)
+  assert.equal(nextTerms(p, terms, new Map(), 500).length, ids.length)
+  assert.deepEqual(nextTerms(p, terms, cards, 500), [])
+  assert.equal(recommendedPath(p, paths, cards)?.id, 'first-support-job')
+  assert.ok(openTerms(terms, cards, 5).length === 5, 'other terms are available only on request')
+  assert.equal(recommendedPath(p, paths, allStarted(terms.map(t => t.id))), undefined)
+})
+test('a path is complete only when every term is learned', () => {
+  const p = path('ai-support')
+  assert.equal(pathProgress(p, () => 'learned').complete, true)
+  assert.equal(pathProgress(p, id => id === 'chatgpt' ? 'learning' : 'mastered').complete, false)
+  assert.equal(pathProgress(collectionPath({ id: 'x', name: 'x', created: 0, terms: [] }), () => 'learned').complete, false)
+})
+test('there are six paths in a chain that ends', () => {
+  const seen: string[] = []
+  for (let p: typeof paths[number] | undefined = paths[0]; p; p = paths.find(x => x.id === p!.next)) { assert.ok(!seen.includes(p.id)); seen.push(p.id) }
+  assert.deepEqual(seen, ['express', 'first-support-job', 'enterprise-itsm', 'junior-admin', 'modern-workplace', 'ai-support'])
 })
 
 test('weak terms are those answered wrongly', () => {

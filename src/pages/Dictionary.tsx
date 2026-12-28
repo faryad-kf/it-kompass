@@ -40,6 +40,7 @@ export default function Dictionary() {
         <label className="field"><T k="search" /><input id="filter-q" type="search" value={f.q} placeholder={t('searchPlaceholder')} onChange={e => set('q', e.target.value)} autoComplete="off" spellCheck={false} /></label>
         {select('thema', 'category', categories.map(c => [c.id, pick(c.name)]))}
         {select('prio', 'priority', ([1, 2, 3, 4] as const).filter(p => terms.some(x => x.priority === p)).map(p => [String(p), `P${p} ${t(prioKey[p])}`]))}
+        {select('niveau', 'level', (['beginner', 'intermediate', 'advanced'] as const).map(l => [l, t(l)]))}
         {select('stand', 'state', STATES.map(x => [x, t(stateKey[x])]))}
         {select('firma', 'vendor', vendors.map(v => [v, v]))}
       </div>

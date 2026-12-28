@@ -1,6 +1,6 @@
 import { useRef, useState, type ReactNode } from 'react'
 import { LuCopy, LuDownload, LuUpload } from 'react-icons/lu'
-import { phrases, questions, terms } from '../content'
+import { phrases, questions, scenarios, terms } from '../content'
 import { T, useT } from '../i18n'
 import type { UiKey } from '../i18n/ui'
 import type { Lang, ProgressData, Theme } from '../types/progress'
@@ -45,7 +45,7 @@ export default function Settings() {
           </div>
         </section>
         <section className="set"><h2><T k="reset" /></h2><div className="stack" style={{ justifyItems: 'start' }}><p className="muted"><T k="resetText" /></p><button className="btn" style={{ color: 'var(--bad)' }} onClick={() => setReset(true)}><T k="reset" /></button></div></section>
-        <section className="set"><h2><T k="about" /></h2><p className="muted" style={{ maxWidth: '68ch' }}><T k="aboutText" v={{ v: __APP_VERSION__, n: terms.length, q: questions.length, p: phrases.length }} /></p></section>
+        <section className="set"><h2><T k="about" /></h2><p className="muted" style={{ maxWidth: '68ch' }}><T k="aboutText" v={{ v: __APP_VERSION__, n: terms.length, q: questions.length, p: phrases.length, c: scenarios.length }} /></p></section>
       </div>
       {pending && <Confirm text={t('importConfirm', { n: pending.terms.length, m: pending.cards.length })} yes="replace" onYes={() => replaceProgress(pending).then(() => setMsg('importOk'), () => setMsg('saveFailed'))} onClose={() => setPending(null)} />}
       {reset && <Confirm text={t('resetConfirm')} yes="resetYes" danger onYes={() => resetProgress()} onClose={() => setReset(false)} />}

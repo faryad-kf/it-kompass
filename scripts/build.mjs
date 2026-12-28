@@ -60,10 +60,13 @@ if (serve) {
       .replace('<!--styles-->', () => `<style>${styles}</style>`)
       .replace('<!--scripts-->', () => `<script type="module">${code}</script>`)
     await rm(out, { recursive: true }); await mkdir(out)
-    await writeFile(`${out}/index.html`, html)
+    await writeFile(`${out}/index.html`, html.replace('<!--preload-->\n', ''))
   } else {
     const rel = f => './' + f.slice(out.length + 1)
+    // The learning content is a chunk of its own: ask for it at once instead of after the app code.
+    const chunks = result.metafile.outputs[js].imports.filter(i => i.kind === 'import-statement').map(i => `<link rel="modulepreload" href="${rel(i.path)}">`)
     await writeFile(`${out}/index.html`, template
+      .replace('<!--preload-->', chunks.join('\n'))
       .replace('<!--styles-->', `<link rel="stylesheet" href="${rel(css)}">`)
       .replace('<!--scripts-->', `<script type="module" src="${rel(js)}"></script>`))
     // Service worker: precache every file; the cache name changes with the content.

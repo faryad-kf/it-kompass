@@ -1,7 +1,7 @@
 name: Build, test, deploy
 on:
   push:
-    branches: [main]
+    branches: [main, 'release/**']
   pull_request:
   workflow_dispatch:
 
@@ -18,29 +18,63 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: npm install --no-audit --no-fund
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
       - run: npm run validate
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
-        if: failure()
-        with: { name: screenshots, path: e2e/screenshots }
+        with: { name: dist, path: dist, include-hidden-files: true }
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
 
+  browsers:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { browser: [chromium, firefox, webkit] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npm run test:e2e
+        env: { BROWSER: '${{ matrix.browser }}' }
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: 'screenshots-${{ matrix.browser }}', path: e2e/screenshots }
+
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: build
+    needs: [build, browsers]
     runs-on: ubuntu-latest
     permissions: { pages: write, id-token: write }
     environment: { name: github-pages, url: '${{ steps.pages.outputs.page_url }}' }
+    outputs: { url: '${{ steps.pages.outputs.page_url }}' }
     steps:
       - id: pages
         uses: actions/deploy-pages@v4
+
+  # The published site itself: right version, offline mode, direct links
+  live:
+    needs: deploy
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { browser: [chromium, firefox, webkit] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npm run test:live
+        env: { BROWSER: '${{ matrix.browser }}', URL: '${{ needs.deploy.outputs.url }}' }
 
   # Reported, but not blocking: other websites must not stop a release
   links:
@@ -49,6 +83,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: npm install --no-audit --no-fund
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
       - run: npm run links

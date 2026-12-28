@@ -20,7 +20,7 @@ export const platforms: Term[] = [
     related: ['jira-service-management', 'incident', 'service-request', 'change-request', 'ticket'], prerequisites: ['ticket'], resources: [L.servicenow], reviewed,
   },
   {
-    id: 'jira-service-management', name: 'Jira Service Management', full: 'Jira Service Management', aliases: ['JSM', 'Jira Service Desk', 'Jira'], wording: ['Ticketsystem von Atlassian', 'Ticketing system by Atlassian'],
+    id: 'jira-service-management', name: 'Jira Service Management', full: 'Jira Service Management', aliases: ['JSM', 'Jira Service Desk'], wording: ['Ticketsystem von Atlassian', 'Ticketing system by Atlassian'],
     category: 'platforms', level: 'beginner', priority: 2, vendor: 'Atlassian', status: 'renamed',
     statusNote: ['Früher „Jira Service Desk“. In älteren Anleitungen steht noch der alte Name.', 'Formerly "Jira Service Desk". Older instructions still use the old name.'],
     definition: ['Ticketsystem von Atlassian für Support- und Service-Teams mit Portal, Warteschlangen und Zeitvorgaben', 'Ticketing system by Atlassian for support and service teams with portal, queues and time targets'],
@@ -48,6 +48,6 @@ export const platforms: Term[] = [
     spoken: ['Die Anleitung steht in Confluence, ist aber von 2023. Kannst du sie aktualisieren?', 'The instructions are in Confluence but date from 2023. Can you update them?'],
     jobAd: ['Erstellung und Pflege technischer Dokumentation in Confluence.', 'Creating and maintaining technical documentation in Confluence.'],
     interview: { question: ['Was ist der Unterschied zwischen Jira und Confluence?', 'What is the difference between Jira and Confluence?'], answer: ['In Jira werden Aufgaben und Tickets verwaltet, in Confluence wird Wissen dokumentiert. Ein Ticket hat einen Status und wird abgeschlossen, eine Confluence-Seite bleibt bestehen und wird aktualisiert.', 'Jira manages tasks and tickets, Confluence documents knowledge. A ticket has a status and is closed, a Confluence page remains and is updated.'] },
-    related: ['knowledge-base', 'jira-service-management', 'sharepoint-online'], reviewed,
+    related: ['knowledge-base', 'jira-service-management', 'sharepoint-online'], resources: [{ label: 'Atlassian Support: What is Confluence Cloud?', url: 'https://support.atlassian.com/confluence-cloud/docs/what-is-confluence-cloud/', lang: 'en' }], reviewed,
   },
 ]

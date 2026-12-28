@@ -58,9 +58,9 @@ function Sheet({ term: x }: { term: Term }) {
       <div className="sheet">
         <Row k="whatIs"><Text v={x.definition} className="def" /><div style={{ height: 10 }} /><Text v={x.explanation} links self={x.id} /></Row>
         <Row k="usedFor"><TextList list={x.uses} /></Row>
-        <Row k="whereMeet"><Text v={x.encounter} links self={x.id} /></Row>
+        <Row k={x.category === 'jobs' ? 'whereInJob' : 'whereMeet'}><Text v={x.encounter} links self={x.id} /></Row>
         <Row k="fromWork"><Text v={x.example} links self={x.id} /></Row>
-        <Row k="heardInTeam"><div className="row" style={{ flexWrap: 'nowrap', alignItems: 'flex-start' }}><Text v={[`„${x.spoken[0]}“`, `"${x.spoken[1]}"`]} className="say" /><Speak text={x.spoken[0]} /></div></Row>
+        <Row k={x.category === 'jobs' ? 'heardInJob' : 'heardInTeam'}><div className="row" style={{ flexWrap: 'nowrap', alignItems: 'flex-start' }}><Text v={[`„${x.spoken[0]}“`, `"${x.spoken[1]}"`]} className="say" /><Speak text={x.spoken[0]} /></div></Row>
         {x.misconception && <Row k="goodToKnow"><Text v={x.misconception} /></Row>}
         {x.commands && <Row k="commands"><div className="stack">{x.commands.map(c => <div key={c.code}><code className="code">{c.code}</code><Text v={c.note} className="small muted" /></div>)}</div></Row>}
         {x.ticket && <Row k="sampleTicket"><div className="tick-card"><Text v={x.ticket.title} className="ticket-title" /><Text v={x.ticket.text} className="small" /></div></Row>}

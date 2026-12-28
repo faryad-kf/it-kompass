@@ -52,6 +52,7 @@ export default function Cards() {
         <div className="picks">
           {marked > 0 && coll('gemerkt', ['Gemerkte Begriffe', 'Bookmarked terms'], marked)}
           {weak > 0 && coll('schwierig', ['Schwierige Begriffe', 'Difficult terms'], weak)}
+          {s.collections.map(c => coll(`sammlung-${c.id}`, [c.name, c.name], c.terms.filter(x => termById.has(x)).length))}
           {categories.map(c => coll(c.id, c.name, termsIn(c.id).length))}
         </div>
         <p className="small muted keys" style={{ marginTop: 16 }}><T k="keysHint" /></p>
@@ -69,7 +70,8 @@ export function CardSession({ which }: { which: string }) {
     if (which === 'runde') return dueCards(st.cards.values(), now).filter(c => viewOf(c.id)).slice(0, st.settings.reviewsPerDay).map(c => c.id)
     const pool = which === 'gemerkt' ? terms.filter(x => st.terms.get(x.id)?.bookmarked)
       : which === 'schwierig' ? weakTerms(st.terms.values(), st.cards.values()).map(id => termById.get(id)).filter(x => !!x)
-        : terms.filter(x => x.category === which)
+        : which.startsWith('sammlung-') ? (st.collections.find(c => `sammlung-${c.id}` === which)?.terms ?? []).map(id => termById.get(id)).filter(x => !!x)
+          : terms.filter(x => x.category === which)
     // terms already known forwards are asked in the other direction
     return shuffle(pool.map(x => cardId(x.id, st.cards.get(cardId(x.id, 'rev')) ? 'rev' : 'def')))
   })

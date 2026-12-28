@@ -4,7 +4,7 @@ const reviewed = '2026-12-28'
 
 export const m365: Term[] = [
   {
-    id: 'microsoft-365', name: 'Microsoft 365', aliases: ['Office 365', 'M365', 'O365', 'Microsoft 365 Admin Center'], wording: ['Cloud-Arbeitsplatz von Microsoft', 'Microsoft cloud workplace'],
+    id: 'microsoft-365', name: 'Microsoft 365', aliases: ['Office 365', 'M365', 'O365'], wording: ['Cloud-Arbeitsplatz von Microsoft', 'Microsoft cloud workplace'],
     category: 'm365', level: 'beginner', priority: 1, vendor: 'Microsoft', status: 'renamed',
     statusNote: ['Viele Tarife hießen früher „Office 365“. In Gesprächen und Anzeigen hört man beide Namen.', 'Many plans used to be called "Office 365". You will hear both names in conversations and advertisements.'],
     definition: ['Abonnement von Microsoft mit Office-Programmen, E-Mail, Cloud-Speicher, Teams und Verwaltung', 'Microsoft subscription with Office apps, email, cloud storage, Teams and administration'],
@@ -31,7 +31,7 @@ export const m365: Term[] = [
     who: ['Identitäts- und Microsoft-365-Administratoren, der Service Desk mit begrenzten Rollen.', 'Identity and Microsoft 365 administrators, the service desk with limited roles.'],
     why: ['Wer sich hier nicht anmelden kann, hat weder E-Mail noch Teams noch Dateien.', 'If you cannot sign in here, you have no email, no Teams and no files.'],
     encounter: ['Bei Anmeldeproblemen: Die Anmeldeprotokolle zeigen den genauen Grund.', 'With sign-in problems: the sign-in logs show the exact reason.'],
-    example: ['Eine Benutzerin hat ein neues Smartphone und kann den Anmeldecode nicht mehr empfangen. Der Support prüft ihre Identität und lässt sie die Anmeldemethode neu registrieren.', 'A user has a new smartphone and can no longer receive the sign-in code. Support verifies her identity and has her register the sign-in method again.'],
+    example: ['Eine Benutzerin hat ein neues Smartphone und kann den Anmeldecode nicht mehr empfangen. Der Support prüft ihre Identität mit einem Rückruf unter der hinterlegten Nummer und holt die Freigabe der Führungskraft ein. Danach registriert sie die Anmeldemethode neu.', 'A user has a new smartphone and can no longer receive the sign-in code. Support verifies her identity by calling back on the number on file and gets approval from her line manager. She then registers the sign-in method again.'],
     spoken: ['Schau in die Sign-in Logs in Entra, da steht, welche Regel blockiert.', 'Check the sign-in logs in Entra; they show which rule is blocking.'],
     jobAd: ['Erfahrung mit Microsoft Entra ID (Azure AD) und hybriden Umgebungen.', 'Experience with Microsoft Entra ID (Azure AD) and hybrid environments.'],
     interview: { question: ['Was ist der Unterschied zwischen Active Directory und Microsoft Entra ID?', 'What is the difference between Active Directory and Microsoft Entra ID?'], answer: ['Active Directory läuft auf Servern im Firmennetz und verwaltet zum Beispiel Windows-Rechner mit Gruppenrichtlinien. Entra ID ist ein Cloud-Dienst für Anmeldungen bei Microsoft 365 und anderen Web-Anwendungen. Viele Unternehmen verbinden beide, damit Benutzer nur ein Konto brauchen.', 'Active Directory runs on servers in the company network and manages, for example, Windows computers with group policies. Entra ID is a cloud service for sign-ins to Microsoft 365 and other web applications. Many companies connect both so that users need only one account.'] },
@@ -119,7 +119,7 @@ export const m365: Term[] = [
     related: ['onedrive', 'microsoft-teams', 'mapped-drive', 'confluence'], prerequisites: ['microsoft-365'], resources: [L.m365, L.teams], reviewed,
   },
   {
-    id: 'microsoft-intune', name: 'Microsoft Intune', aliases: ['Intune', 'MDM', 'Mobile Device Management', 'Endpoint Manager', 'Geräteverwaltung'], wording: ['Geräteverwaltung aus der Cloud', 'Cloud device management'],
+    id: 'microsoft-intune', name: 'Microsoft Intune', aliases: ['Intune', 'Endpoint Manager'], wording: ['Geräteverwaltung aus der Cloud', 'Cloud device management'],
     category: 'm365', level: 'intermediate', priority: 2, vendor: 'Microsoft', status: 'current',
     statusNote: ['Zeitweise trat der Dienst unter dem Dachnamen „Microsoft Endpoint Manager“ auf. Heute heißt die Produktfamilie wieder Intune.', 'For a time the service appeared under the umbrella name "Microsoft Endpoint Manager". Today the product family is called Intune again.'],
     definition: ['Cloud-Dienst, mit dem Firmen Laptops, Smartphones und Apps zentral verwalten und absichern', 'Cloud service with which companies centrally manage and secure laptops, smartphones and apps'],

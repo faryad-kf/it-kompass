@@ -7,6 +7,7 @@ export interface Settings {
   theme: Theme
   newPerDay: number
   reviewsPerDay: number
+  /** Id of a learning path, or collection:<id> */
   activePath: string
 }
 
@@ -48,6 +49,24 @@ export interface DayRecord {
   wrong: number
   phrase?: boolean
   interview?: boolean
+  /** A practical case or lab exercise was solved */
+  practice?: boolean
+}
+
+/** Result of a lab exercise (lab:<lab>:<exercise>) or a practical case (case:<id>) */
+export interface PracticeRecord {
+  id: string
+  at: number
+  /** Solved without a wrong decision at the latest attempt */
+  clean: boolean
+}
+
+/** Personal study collection, for example from a job advertisement */
+export interface Collection {
+  id: string
+  name: string
+  created: number
+  terms: string[]
 }
 
 export interface ProgressData {
@@ -55,6 +74,8 @@ export interface ProgressData {
   terms: TermRecord[]
   cards: CardRecord[]
   days: DayRecord[]
+  practice: PracticeRecord[]
+  collections: Collection[]
 }
 
 export type LearningState = 'new' | 'viewed' | 'learning' | 'learned' | 'review' | 'mastered'

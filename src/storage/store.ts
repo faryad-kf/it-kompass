@@ -1,6 +1,6 @@
 /** Learning progress in memory, saved to IndexedDB after every change. */
 import { useSyncExternalStore } from 'react'
-import type { CardRecord, DayRecord, LearningState, ProgressData, Rating, Settings, TermRecord } from '../types/progress'
+import type { CardRecord, Collection, DayRecord, LearningState, PracticeRecord, ProgressData, Rating, Settings, TermRecord } from '../types/progress'
 import { termById } from '../content'
 import { dayKey, newCard, review, startOfDay, DAY } from '../services/fsrs'
 import { cardId, facesOf, parseCard, phraseCardId, stateOf, type Face } from '../services/progress'
@@ -12,6 +12,8 @@ export interface State {
   terms: Map<string, TermRecord>
   cards: Map<string, CardRecord>
   days: Map<string, DayRecord>
+  practice: Map<string, PracticeRecord>
+  collections: Collection[]
   /** false if the browser refuses permanent storage */
   persistent: boolean
   saveFailed: boolean
@@ -22,6 +24,8 @@ const fromData = (d: ProgressData): Omit<State, 'persistent' | 'saveFailed'> => 
   terms: new Map(d.terms.map(x => [x.id, x])),
   cards: new Map(d.cards.map(x => [x.id, x])),
   days: new Map(d.days.map(x => [x.id, x])),
+  practice: new Map(d.practice.map(x => [x.id, x])),
+  collections: d.collections,
 })
 
 let state: State = { ...fromData(emptyProgress()), persistent: true, saveFailed: false }
@@ -125,8 +129,33 @@ export function recordAnswer(termIds: string[], ok: boolean) {
   putDay(d => ({ ...d, correct: d.correct + (ok ? 1 : 0), wrong: d.wrong + (ok ? 0 : 1) }))
 }
 
+export function recordPractice(id: string, clean: boolean) {
+  const practice = new Map(state.practice).set(id, { id, at: Date.now(), clean })
+  set({ practice })
+  save(db.put('kv', { id: 'practice', list: [...practice.values()] } as { id: string }))
+  if (!dayOf(today()).practice) putDay(d => ({ ...d, practice: true }))
+}
+
+function putCollections(collections: Collection[]) {
+  set({ collections })
+  save(db.put('kv', { id: 'collections', list: collections } as { id: string }))
+}
+/** Creates a collection and makes it the source of the daily new terms. */
+export function createCollection(name: string, terms: string[]): Collection {
+  const c = { id: Date.now().toString(36), name, created: Date.now(), terms }
+  putCollections([c, ...state.collections])
+  updateSettings({ activePath: `collection:${c.id}` })
+  return c
+}
+/** The terms themselves and their flashcards stay. */
+export function deleteCollection(id: string) {
+  putCollections(state.collections.filter(c => c.id !== id))
+  if (state.settings.activePath === `collection:${id}`) updateSettings({ activePath: defaultSettings.activePath })
+}
+
 export const toData = (): ProgressData => ({
   settings: state.settings, terms: [...state.terms.values()], cards: [...state.cards.values()], days: [...state.days.values()],
+  practice: [...state.practice.values()], collections: state.collections,
 })
 export async function replaceProgress(data: ProgressData) {
   await db.replaceAll(data)
